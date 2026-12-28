@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment (secrets never committed)
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local dev testing store
+backend/data/
+
+# IDE
+.vscode/
+.idea/

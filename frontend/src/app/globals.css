@@ -1,0 +1,597 @@
+@import "tailwindcss";
+
+:root {
+  /* Tradify International Logo Palette */
+  --tradify-blue: #1649b8;
+  --tradify-indigo: #3f1a96;
+  --tradify-violet: #7a198d;
+  --tradify-magenta: #c9157f;
+
+  /* Daylight Minimalist Agency Theme */
+  --bg-page: #ffffff;
+  --text-primary: #0f0d15;
+  --text-secondary: #5e596a;
+  --border-light: rgba(15, 13, 21, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-editorial), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tradify-word-gradient {
+  background-image: linear-gradient(95deg, #1649b8 0%, #5b1fa0 52%, #c9157f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tradify-btn-gradient {
+  background-image: linear-gradient(95deg, #1649b8 0%, #5b1fa0 55%, #c9157f 100%);
+}
+
+/* Frosted transparent white glass navbar */
+.tradify-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 30px rgba(24, 16, 48, 0.055),
+    0 0 0 1px rgba(15, 13, 21, 0.045);
+}
+
+.tradify-glass-nav-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  box-shadow:
+    0 12px 36px rgba(24, 16, 48, 0.09),
+    0 0 0 1px rgba(15, 13, 21, 0.06);
+}
+
+/* Light airy edge wash matching reference */
+.tradify-airy-hero-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 46% 62% at -2% 40%, rgba(22, 73, 184, 0.09) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 58% at 102% 48%, rgba(201, 21, 127, 0.075) 0%, transparent 74%);
+}
+
+/* Smooth infinite marquee for curved hero strip & reviews */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeGroupScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  will-change: transform;
+  animation: marqueeGroupScroll 26s linear infinite;
+}
+
+.marquee-group-slow {
+  animation-duration: 34s;
+}
+
+.marquee-wrap:hover .marquee-group,
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.footer-headline-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(168, 184, 245, 0.46);
+}
+
+/* Gentle float for decorative logo-color squares */
+@keyframes squareFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.sq-float-slow {
+  animation: squareFloat 7s ease-in-out infinite;
+}
+.sq-float-med {
+  animation: squareFloat 5.5s ease-in-out infinite;
+}
+
+::selection {
+  background: rgba(201, 21, 127, 0.14);
+  color: #0f0d15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-group,
+  .sq-float-slow,
+  .sq-float-med,
+  .v2-orbit-slow,
+  .v2-orbit-reverse,
+  .v2-sig-path {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Version 2 (/v2) continuous ambient circles + static architectural boxes + CEO signature draw */
+@keyframes v2Orbit {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -28px, 0) rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes v2OrbitReverse {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(360deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 24px, 0) rotate(180deg) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes v2SigDraw {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.v2-orbit-slow {
+  animation: v2Orbit 26s ease-in-out infinite;
+}
+
+.v2-orbit-reverse {
+  animation: v2OrbitReverse 30s ease-in-out infinite;
+}
+
+.v2-box-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.v2-sig-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: v2SigDraw 2.4s ease-out 1;
+}
+
+/* Scoped transparency for Version 2 (/v2) so the FIXED multi-square animated background
+   stays visibly alive behind EVERY section as you scroll from Hero to Footer.
+   Version 1 (/) is 100% untouched. */
+.v2-canvas > main > section:not(.v2-dark-band):not(.v2-page-hero),
+.v2-canvas > main > section.tradify-airy-hero-bg:not(.v2-dark-band):not(.v2-page-hero),
+.v2-canvas #courses > div,
+.v2-canvas #services > div,
+.v2-canvas footer,
+.v2-canvas section[class*="bg-white"]:not(.v2-dark-band):not(.v2-page-hero),
+.v2-canvas section[class*="bg-[#faf9fc]"]:not(.v2-dark-band):not(.v2-page-hero) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Prominent V2 inner-page hero style matching the V2 Home Page
+   (clean translucent sunlit wash letting the single fixed V2Backdrop squares shine through) */
+.v2-page-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.25);
+  background-image:
+    radial-gradient(ellipse 56% 85% at 10% 18%, rgba(22, 73, 184, 0.1) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 85% at 90% 22%, rgba(201, 21, 127, 0.09) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 65% at 50% 95%, rgba(91, 31, 160, 0.07) 0%, transparent 72%);
+}
+
+.v2-page-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent 0%, rgba(22, 73, 184, 0.2) 22%, rgba(122, 25, 141, 0.22) 52%, rgba(201, 21, 127, 0.2) 78%, transparent 100%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Hide duplicate hero-only square cluster inside V2 because the full-page fixed layer handles it seamlessly */
+.v2-canvas section[aria-label="Hero"] > div[aria-hidden="true"] {
+  opacity: 0;
+}
+
+/* Crisp subtle dot grid overlay across V2 fixed backdrop (7figures-inspired) */
+.v2-dot-matrix {
+  background-image: radial-gradient(rgba(63, 26, 150, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes v2SquareDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) rotate(8deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes v2SquareDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-16px, 20px, 0) rotate(-9deg);
+    opacity: 0.5;
+  }
+}
+
+.v2-sq-a {
+  animation: v2SquareDriftA 11s ease-in-out infinite;
+}
+
+.v2-sq-b {
+  animation: v2SquareDriftB 13s ease-in-out infinite;
+}
+
+/* Clean 3D editorial entrance for rotating Hero gradient phrase (zero hidden-width gap) */
+@keyframes heroPhraseReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) translate3d(0, 18px, 0) rotateX(-28deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) translate3d(0, 0, 0) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+.hero-phrase-anim {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  animation: heroPhraseReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth 3D interactive tilt surface for Contact page cards */
+.tilt-3d-surface {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+/* Crisp subtle typewriter cursor for Hero rotating phrase */
+@keyframes heroCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.hero-type-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.86em;
+  margin-left: 0.08em;
+  border-radius: 2px;
+  vertical-align: -0.06em;
+  background-image: linear-gradient(180deg, #1649b8 0%, #c9157f 100%);
+  animation: heroCursorBlink 0.9s steps(1, end) infinite;
+}
+
+/* Smooth animated shimmer border for Contact square icon boxes (NOT a dizzy spinner) */
+@keyframes boxBorderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Crisp dual-opposite running beam border around Contact square icon boxes */
+.v2-box-border-anim {
+  position: relative;
+  border-radius: 15px;
+  padding: 3px;
+  overflow: hidden;
+  background: rgba(22, 73, 184, 0.08);
+  box-shadow:
+    0 0 14px rgba(122, 25, 141, 0.16),
+    0 4px 12px rgba(22, 73, 184, 0.12);
+}
+
+.v2-box-border-anim::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 210%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    #1649b8 0deg,
+    #7a198d 48deg,
+    #c9157f 82deg,
+    transparent 110deg,
+    transparent 180deg,
+    #1649b8 180deg,
+    #7a198d 228deg,
+    #c9157f 262deg,
+    transparent 290deg,
+    transparent 360deg
+  );
+  animation: v2CardSpinCentered 3.2s linear infinite;
+}
+
+.v2-box-border-anim > span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+/* Guaranteed-visible smooth entrance for Contact cards (never stuck faded) */
+@keyframes ctCardEnter {
+  from {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0.99;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.ct-anim {
+  opacity: 1 !important;
+  animation: ctCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-sq-a,
+  .v2-sq-b,
+  .v2-icon-ring::before,
+  .v2-card-ring::before,
+  .contact-sub-ring::before,
+  .v2-box-border-anim::before,
+  .hero-phrase-anim,
+  .hero-type-cursor,
+  .ct-anim {
+    animation: none;
+  }
+}
+
+/* Prominent animated glowing border around service & course icon badges */
+@keyframes v2IconSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.v2-icon-ring {
+  position: relative;
+  border-radius: 20px;
+  padding: 4px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 26px rgba(168, 85, 247, 0.42),
+    0 8px 22px rgba(37, 99, 235, 0.28);
+}
+
+.v2-icon-ring::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  background: conic-gradient(
+    from 0deg,
+    #2563eb 0deg,
+    #9333ea 85deg,
+    #ec4899 170deg,
+    #ffffff 230deg,
+    rgba(255, 255, 255, 0.08) 280deg,
+    #2563eb 360deg
+  );
+  animation: v2IconSpin 2.2s linear infinite;
+}
+
+.v2-icon-ring-light {
+  box-shadow:
+    0 0 24px rgba(255, 255, 255, 0.35),
+    0 6px 18px rgba(13, 16, 32, 0.25);
+}
+
+.v2-icon-ring-light::before {
+  background: conic-gradient(
+    from 0deg,
+    #ffffff 0deg,
+    #93c5fd 90deg,
+    #f9a8d4 185deg,
+    rgba(255, 255, 255, 0.14) 265deg,
+    #ffffff 360deg
+  );
+}
+
+.v2-icon-ring > span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+/* Professional animated border for Subscribe dark box & Course image cards.
+   Centered oversized square pseudo-element ensures FULL perimeter coverage on both
+   narrow/tall mobile cards AND wide desktop cards with zero corner gaps. */
+@keyframes v2CardSpinCentered {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Original gentle rotating gradient border strictly for Courses page image cards */
+.v2-card-ring {
+  position: relative;
+  border-radius: 16px;
+  padding: 3px;
+  overflow: hidden;
+  box-shadow:
+    0 0 24px rgba(122, 25, 141, 0.22),
+    0 10px 26px rgba(22, 73, 184, 0.14);
+}
+
+.v2-card-ring::before {
+  content: "";
+  position: absolute;
+  inset: -85%;
+  background: conic-gradient(
+    from 0deg,
+    #1649b8 0deg,
+    #7a198d 95deg,
+    #ec4899 185deg,
+    rgba(255, 255, 255, 0.18) 260deg,
+    #1649b8 360deg
+  );
+  animation: v2IconSpin 4.2s linear infinite;
+}
+
+.v2-card-ring > div {
+  position: relative;
+  z-index: 1;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+/* Dedicated split dual-opposite beam border strictly for Contact Subscribe box */
+.contact-sub-ring {
+  position: relative;
+  border-radius: 22px;
+  padding: 4px;
+  overflow: hidden;
+  background: rgba(22, 73, 184, 0.12);
+  box-shadow:
+    0 20px 48px rgba(13, 16, 32, 0.22),
+    0 0 28px rgba(122, 25, 141, 0.24);
+}
+
+.contact-sub-ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  min-width: 760px;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    #1649b8 0deg,
+    #7a198d 45deg,
+    #ec4899 82deg,
+    transparent 112deg,
+    transparent 180deg,
+    #1649b8 180deg,
+    #7a198d 225deg,
+    #ec4899 262deg,
+    transparent 292deg,
+    transparent 360deg
+  );
+  animation: v2CardSpinCentered 3.8s linear infinite;
+}
+
+.contact-sub-ring > div {
+  position: relative;
+  z-index: 1;
+  border-radius: 18px;
+  overflow: hidden;
+}
