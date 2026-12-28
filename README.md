@@ -30,4 +30,8 @@ npm run dev
 
 ## Environment Files
 Separate gitignored `.env` files live inside `frontend/.env` and `backend/.env`.
-Update `NEXT_PUBLIC_WHATSAPP_NUMBER` and `DATABASE_URL` before production deployment.
+- Frontend: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`
+- Backend: `NODE_ENV`, `DATABASE_URL`, `FRONTEND_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SESSION_SECRET`, and optional Cloudinary credentials.
+
+## Deployment
+Both `frontend/` and `backend/` are configured for Vercel deployment.
