@@ -5,26 +5,42 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Code2,
-  Layers,
+  Briefcase,
+  Cpu,
+  Globe,
   Megaphone,
   MessageCircle,
-  Palette,
+  Package,
+  PlaySquare,
   ShoppingBag,
+  Store,
   TrendingUp,
 } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { COURSES_DATA, type CourseDetail } from "@/lib/courses-data";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
-const COURSE_ICONS = [Code2, Layers, ShoppingBag, Megaphone, Palette, TrendingUp];
+const COURSE_ICONS = [
+  Megaphone,
+  ShoppingBag,
+  Cpu,
+  Package,
+  Globe,
+  Store,
+  TrendingUp,
+  Briefcase,
+  PlaySquare,
+];
 const ICON_COLORS = [
   "text-[#60a5fa]",
-  "text-[#c084fc]",
   "text-[#f472b6]",
+  "text-[#c084fc]",
   "text-[#60a5fa]",
   "text-[#f472b6]",
   "text-[#c084fc]",
+  "text-[#60a5fa]",
+  "text-[#c084fc]",
+  "text-[#f472b6]",
 ];
 
 function CourseCardInner({
@@ -223,7 +239,7 @@ export function V2CoursesSection() {
       ref={wrapperRef}
       id="courses"
       aria-labelledby="v2-courses-heading"
-      className="relative h-[280vh] w-full border-t border-black/[0.07] sm:h-[300vh] lg:h-[340vh]"
+      className="relative h-[360vh] w-full border-t border-black/[0.07] sm:h-[390vh] lg:h-[440vh]"
     >
       <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden px-4 pt-16 pb-6 sm:px-6 lg:px-8 lg:pt-12">
         <div className="mx-auto flex w-full min-w-0 max-w-[1320px] flex-col">

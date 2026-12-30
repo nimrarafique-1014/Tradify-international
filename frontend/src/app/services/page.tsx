@@ -7,7 +7,7 @@ import { V2Navbar } from "@/components/v2/V2Navbar";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore all digital agency services across Branding, Web Design, E-Commerce, UI/UX, SEO & Growth, and Development with direct WhatsApp quotes and project inquiry form.",
+    "Explore Tradify International services: Branding, Content Creation & Video Production, Social Media Marketing & Paid Ads, Shopify Store Designing, and Custom Website Design, Web Apps & CRMs.",
 };
 
 export default function ServicesPage() {
@@ -22,8 +22,8 @@ export default function ServicesPage() {
               Our <span className="tradify-word-gradient">Services</span>
             </h1>
             <p className="mx-auto mt-3 max-w-[540px] text-[14px] leading-relaxed text-[#5e596a] sm:text-[16px]">
-              Branding, web design, e-commerce, UI/UX, growth and development —
-              request a quick quote on WhatsApp or fill out our project form below.
+              Branding, content creation, social media &amp; paid ads, Shopify
+              stores, and custom websites, web apps &amp; CRMs.
             </p>
           </div>
         </section>

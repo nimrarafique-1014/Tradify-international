@@ -18,14 +18,11 @@ const projectFormSchema = z.object({
 });
 
 export const PROJECT_SERVICES = [
-  "Branding & Ads",
-  "Web Design",
-  "E-Commerce",
-  "UI/UX Design",
-  "Digital Marketing",
-  "SEO & Growth",
-  "Trading Consultation",
-  "Custom Development",
+  "Branding",
+  "Content Creation & Video Production",
+  "Social Media Marketing & Paid Ads",
+  "Shopify Store Designing",
+  "Website Design & Development",
 ] as const;
 
 const BUDGETS = ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+"];
