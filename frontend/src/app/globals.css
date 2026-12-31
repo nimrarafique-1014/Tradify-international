@@ -118,6 +118,14 @@ body {
   animation-duration: 34s;
 }
 
+.marquee-group-partner {
+  animation-duration: 58s;
+}
+
+.marquee-group-reverse {
+  animation-direction: reverse;
+}
+
 .marquee-wrap:hover .marquee-group,
 .marquee-track:hover {
   animation-play-state: paused;

@@ -19,6 +19,12 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().optional().default(""),
   CLOUDINARY_API_SECRET: z.string().optional().default(""),
   CLOUDINARY_FOLDER: z.string().default("tradify"),
+  RESEND_API_KEY: z.string().optional().default(""),
+  EMAIL_FROM: z
+    .string()
+    .optional()
+    .default("Tradify International <onboarding@resend.dev>"),
+  EMAIL_NOTIFY_TO: z.string().optional().default(""),
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace"])
     .default("info"),
@@ -75,4 +81,7 @@ export const env = {
     !isPlaceholder(raw.CLOUDINARY_CLOUD_NAME, "your_cloud_name") &&
     !isPlaceholder(raw.CLOUDINARY_API_KEY, "your_api_key") &&
     !isPlaceholder(raw.CLOUDINARY_API_SECRET, "your_api_secret"),
+  isEmailConfigured:
+    !isPlaceholder(raw.RESEND_API_KEY, "your_resend_api_key") &&
+    !isPlaceholder(raw.EMAIL_NOTIFY_TO, "your_email"),
 };

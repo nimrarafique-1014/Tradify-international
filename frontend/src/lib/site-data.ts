@@ -40,10 +40,11 @@ export const SITE_CONFIG = {
   url: getSiteUrl(),
   location: "Faisalabad, Pakistan · Serving Worldwide",
   email: "hello@tradifyinternational.com",
-  whatsappDisplay: "+92 325 5806600",
+  whatsappDisplay: "+92 321 8883447",
 };
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Courses", href: "/courses" },

@@ -8,6 +8,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { cn } from "@/lib/utils";
 
 const V2_NAV_ITEMS = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Courses", href: "/courses" },

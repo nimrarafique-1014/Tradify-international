@@ -8,6 +8,7 @@ import {
   updateEnrollmentRecord,
 } from "../../db/store.js";
 import { requireAdmin } from "../../middleware/auth.js";
+import { sendCourseEnrollmentNotification } from "../../lib/mailer.js";
 
 const createEnrollmentSchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required").max(120),
@@ -71,6 +72,11 @@ export async function enrollmentsRoutes(app: FastifyInstance) {
 
       try {
         const created = await createEnrollmentRecord(parsed.data);
+        void sendCourseEnrollmentNotification(parsed.data).then((result) => {
+          if (!result.sent && result.reason !== "EMAIL_NOT_CONFIGURED") {
+            request.log.warn({ reason: result.reason }, "Course inquiry email not sent");
+          }
+        });
         return reply.status(201).send({ success: true, enrollment: created });
       } catch (err) {
         request.log.error(err, "Failed to persist course enrollment");

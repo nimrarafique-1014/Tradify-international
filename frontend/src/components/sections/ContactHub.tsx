@@ -19,22 +19,22 @@ import { cn } from "@/lib/utils";
 const CONTACT_NUMBERS = [
   {
     key: "line-1",
-    label: "Phone 01",
+    label: "WhatsApp / Call",
+    display: "+92 321 8883447",
+    wa: "923218883447",
+    hasWhatsApp: true,
+  },
+  {
+    key: "line-2",
+    label: "WhatsApp / Call",
     display: "+92 325 5806600",
     wa: "923255806600",
     hasWhatsApp: true,
   },
   {
-    key: "line-2",
-    label: "Phone 02",
-    display: "+92 347 4081014",
-    wa: "923474081014",
-    hasWhatsApp: true,
-  },
-  {
     key: "line-3",
-    label: "PTCL",
-    display: "+92 41 000 0000",
+    label: "Landline",
+    display: "+92 41 8721099",
     wa: "",
     hasWhatsApp: false,
   },

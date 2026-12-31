@@ -6,6 +6,7 @@ import {
   updateInquiryRecord,
 } from "../../db/store.js";
 import { requireAdmin } from "../../middleware/auth.js";
+import { sendProjectInquiryNotification } from "../../lib/mailer.js";
 import {
   createInquirySchema,
   idParamSchema,
@@ -51,6 +52,11 @@ export async function inquiriesRoutes(app: FastifyInstance) {
 
       try {
         const created = await createInquiryRecord(parsed.data);
+        void sendProjectInquiryNotification(parsed.data).then((result) => {
+          if (!result.sent && result.reason !== "EMAIL_NOT_CONFIGURED") {
+            request.log.warn({ reason: result.reason }, "Project inquiry email not sent");
+          }
+        });
         return reply.status(201).send({
           success: true,
           inquiry: created,

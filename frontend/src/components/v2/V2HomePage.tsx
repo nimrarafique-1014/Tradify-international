@@ -12,6 +12,7 @@ import { V2ServicesSection } from "@/components/v2/V2ServicesSection";
 import { V2CoursesSection } from "@/components/v2/V2CoursesSection";
 import { V2CeoSection } from "@/components/v2/V2CeoSection";
 import { V2CommitmentSection } from "@/components/v2/V2CommitmentSection";
+import { V2PartnersSection } from "@/components/v2/V2PartnersSection";
 import { V2FaqSection } from "@/components/v2/V2FaqSection";
 
 export function V2HomePage() {
@@ -28,6 +29,7 @@ export function V2HomePage() {
           <V2CeoSection />
           <TeamPreviewSection />
           <V2CommitmentSection />
+          <V2PartnersSection />
           <V2FaqSection />
           <TestimonialsSection />
         </main>

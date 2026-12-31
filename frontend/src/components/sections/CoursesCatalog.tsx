@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BrandMark } from "@/components/ui/BrandMark";
+import Image from "next/image";
 import { COURSES_DATA } from "@/lib/courses-data";
 import { CourseEnrollmentForm } from "@/components/sections/CourseEnrollmentForm";
 import { PageHeroSquares, V2PageHeroSquares } from "@/components/ui/PageHeroSquares";
@@ -71,36 +71,28 @@ export function CoursesCatalog({ variant = "v1" }: { variant?: "v1" | "v2" }) {
               id={course.slug}
               className="scroll-mt-24 grid gap-4 rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_10px_28px_rgba(17,17,20,0.04)] sm:gap-6 sm:p-6 md:grid-cols-12 md:items-center md:p-8"
             >
-              {/* Course Image Frame — prominent animated spinning gradient border on V2 */}
-              <div className="md:col-span-4">
+              {/* Course Image Frame — gentle animated gradient border on V2, exact 3:2 ratio so zero cropping */}
+              <div className="md:col-span-5 lg:col-span-4">
                 <div className={cn(isV2 && "v2-card-ring")}>
                   <div
                     className={cn(
-                      "relative flex aspect-[16/7] flex-col items-center justify-center overflow-hidden bg-[#faf9fc] sm:aspect-[4/2.4] md:aspect-[4/2.7]",
+                      "relative aspect-[3/2] w-full overflow-hidden bg-[#0c0f1f]",
                       !isV2 && "rounded-xl border border-black/[0.06]"
                     )}
                   >
-                    <div
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute inset-0 bg-gradient-to-br",
-                        isV2 ? "opacity-[0.16]" : "opacity-[0.09]",
-                        course.accent
-                      )}
+                    <Image
+                      src={course.imageUrl}
+                      alt={`${course.title} — Tradify International Course`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 340px, 380px"
+                      className="object-cover"
                     />
-                    <BrandMark
-                      size={40}
-                      className="relative z-10 ring-black/[0.06] sm:h-14 sm:w-14"
-                    />
-                    <span className="relative z-10 mt-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#5e596a] sm:mt-2.5 sm:text-[11px]">
-                      COURSE {course.code}
-                    </span>
                   </div>
                 </div>
               </div>
 
               {/* Full Details — tight balanced mobile typography */}
-              <div className="md:col-span-8">
+              <div className="md:col-span-7 lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] font-medium tracking-[0.04em] text-[#5e596a] uppercase sm:gap-x-4 sm:text-xs">
                   <span>{course.duration}</span>
                   <span className="text-black/20">/</span>

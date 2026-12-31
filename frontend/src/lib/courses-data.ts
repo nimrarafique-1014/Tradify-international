@@ -3,6 +3,7 @@ export interface CourseDetail {
   slug: string;
   code: string;
   title: string;
+  imageUrl: string;
   duration: string;
   mode: string;
   level: string;
@@ -18,6 +19,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "digital-marketing-with-ai",
     code: "01",
     title: "Digital Marketing with AI",
+    imageUrl: "/images/courses/digital-marketing-with-ai.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -38,6 +40,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "shopify",
     code: "02",
     title: "Shopify",
+    imageUrl: "/images/courses/shopify.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -58,6 +61,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "generative-ai",
     code: "03",
     title: "Generative AI",
+    imageUrl: "/images/courses/generative-ai.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -78,6 +82,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "amazon",
     code: "04",
     title: "Amazon",
+    imageUrl: "/images/courses/amazon.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -98,6 +103,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "ebay",
     code: "05",
     title: "eBay",
+    imageUrl: "/images/courses/ebay.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -118,6 +124,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "etsy",
     code: "06",
     title: "Etsy",
+    imageUrl: "/images/courses/etsy.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -138,6 +145,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "forex-trading",
     code: "07",
     title: "Forex Trading",
+    imageUrl: "/images/courses/forex-trading.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -158,6 +166,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "office-management",
     code: "08",
     title: "Office Management",
+    imageUrl: "/images/courses/office-management.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",
@@ -178,6 +187,7 @@ export const COURSES_DATA: CourseDetail[] = [
     slug: "youtube-ai-automation",
     code: "09",
     title: "YouTube AI Automation",
+    imageUrl: "/images/courses/youtube-ai-automation.jpg",
     duration: "Practical Track",
     mode: "On-Campus & Live",
     level: "All Levels",

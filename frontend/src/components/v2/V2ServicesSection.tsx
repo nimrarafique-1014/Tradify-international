@@ -17,6 +17,7 @@ import { buildWhatsAppUrl, cn } from "@/lib/utils";
 interface ServiceScope {
   title: string;
   description: string;
+  points: string[];
 }
 
 interface ServiceCategory {
@@ -37,9 +38,9 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: "branding",
     title: "Branding",
-    shortDesc: "Brand identity, logo systems, strategy, guidelines and collateral.",
+    shortDesc: "Distinctive brand identity, colours, typography and digital guidelines.",
     description:
-      "Clear visual identity, positioning, and guidelines built so your business looks consistent and credible across print, digital and international touchpoints.",
+      "We create a distinctive brand identity that helps your business stand out and build trust with its audience. This includes developing a consistent visual direction and the key brand elements needed to present your business professionally.",
     audience: "New launches, rebrands and growing companies",
     leadIcon: Palette,
     glow: "from-[#c9157f]/22 via-[#7a198d]/10 to-transparent",
@@ -48,25 +49,24 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     accentBorder: "border-l-[#c9157f]",
     items: [
       {
-        title: "Brand Identity & Logo Systems",
-        description: "Logo systems, color palettes, typography and visual assets ready for print and digital.",
-      },
-      {
-        title: "Brand Strategy & Positioning",
-        description: "Messaging, tone of voice and audience clarity before visual execution begins.",
-      },
-      {
-        title: "Brand Guidelines & Collateral",
-        description: "Complete brand books, packaging direction, profiles and presentation decks.",
+        title: "Branding & Visual Identity",
+        description:
+          "We create a distinctive brand identity that helps your business stand out and build trust with its audience. This includes developing a consistent visual direction and the key brand elements needed to present your business professionally.",
+        points: [
+          "Logo design and brand identity",
+          "Brand colours and typography",
+          "Visual style and brand guidelines",
+          "Consistent brand assets for digital platforms",
+        ],
       },
     ],
   },
   {
     id: "content-creation",
     title: "Content Creation & Video Production",
-    shortDesc: "Reels shoot, video ads, creative scripting and visual content.",
+    shortDesc: "Creative content planning, social graphics, reels and promotional videos.",
     description:
-      "Scroll-stopping visual content and video production crafted to capture attention, build trust and drive action across social and paid ad platforms.",
+      "Creative, engaging visual content and professional video production tailored to your business goals, target audience and digital platforms.",
     audience: "Consumer brands, e-commerce stores and service businesses",
     leadIcon: Video,
     glow: "from-[#7a198d]/22 via-[#c9157f]/10 to-transparent",
@@ -75,25 +75,35 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     accentBorder: "border-l-[#7a198d]",
     items: [
       {
-        title: "Reels Shoot & Short-Form Video",
-        description: "Planned shoots and edited reels built for Instagram, TikTok and YouTube Shorts.",
+        title: "Content Creation",
+        description:
+          "We create creative, engaging and relevant content that communicates your brand message and connects with your target audience. Content is planned according to your business goals and adapted for the platforms you use.",
+        points: [
+          "Content ideas and creative planning",
+          "Social media post and graphic design",
+          "Captions and content copy",
+          "Monthly content calendars",
+        ],
       },
       {
-        title: "Video Ads Production",
-        description: "High-converting product and promotional video ads designed for paid campaigns.",
-      },
-      {
-        title: "Creative Scripting & Visual Content",
-        description: "Hooks, scripts, creative concepts and branded visual assets tailored to your audience.",
+        title: "Video Production",
+        description:
+          "We produce professional video content that captures attention and presents your products, services or brand story effectively. From planning to editing, videos are prepared to suit the intended platform and audience.",
+        points: [
+          "Video concepts and scripting",
+          "Promotional and product videos",
+          "Reels and short-form videos",
+          "Video editing, subtitles and sound design",
+        ],
       },
     ],
   },
   {
     id: "social-media-marketing",
     title: "Social Media Marketing & Paid Ads",
-    shortDesc: "Complete social media marketing, Meta Ads, Google Ads and TikTok Ads.",
+    shortDesc: "Strategic social presence, publishing, engagement and targeted paid campaigns.",
     description:
-      "Full-funnel social presence and paid advertising campaigns managed around qualified leads, sales and measurable return on ad spend.",
+      "Consistent social media growth paired with monitored, targeted advertising campaigns designed to reach potential customers and make better use of your advertising budget.",
     audience: "Brands scaling locally and across international markets",
     leadIcon: Megaphone,
     glow: "from-[#5b1fa0]/22 via-[#1649b8]/10 to-transparent",
@@ -102,25 +112,35 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     accentBorder: "border-l-[#5b1fa0]",
     items: [
       {
-        title: "Complete Social Media Marketing",
-        description: "Content calendars, page management, community engagement and monthly reporting.",
+        title: "Social Media Marketing",
+        description:
+          "We help businesses build and maintain a strong social media presence through strategic planning, consistent publishing and audience engagement. Our approach focuses on improving brand visibility and creating meaningful connections with potential customers.",
+        points: [
+          "Social media strategy",
+          "Profile setup and optimization",
+          "Content scheduling and publishing",
+          "Audience engagement and performance reports",
+        ],
       },
       {
-        title: "Meta Ads (Facebook & Instagram)",
-        description: "Targeted lead generation, retargeting and sales funnels optimized for ROI.",
-      },
-      {
-        title: "Google & TikTok Ads",
-        description: "Search, display and short-form video ad campaigns capturing active buyer demand.",
+        title: "Paid Advertising",
+        description:
+          "We create and manage targeted advertising campaigns to help businesses reach potential customers and promote their products or services. Campaigns are monitored and optimized to make better use of the advertising budget.",
+        points: [
+          "Facebook and Instagram advertising",
+          "Campaign and audience setup",
+          "Ad copy and creative preparation",
+          "Campaign monitoring and optimization",
+        ],
       },
     ],
   },
   {
     id: "shopify-store",
     title: "Shopify Store Designing",
-    shortDesc: "Custom Shopify stores, theme design, product setup and conversions.",
+    shortDesc: "User-friendly Shopify stores built for smooth browsing across devices.",
     description:
-      "Fast, mobile-responsive Shopify storefronts engineered for effortless browsing, trustworthy checkout and long-term e-commerce growth.",
+      "We design user-friendly Shopify stores that showcase products clearly and provide a smooth shopping experience. The store is structured to reflect your brand, work across devices and make it easier for customers to browse and purchase.",
     audience: "Retail brands, exporters and direct-to-consumer stores",
     leadIcon: ShoppingBag,
     glow: "from-[#1649b8]/22 via-[#5b1fa0]/10 to-transparent",
@@ -129,26 +149,25 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     accentBorder: "border-l-[#1649b8]",
     items: [
       {
-        title: "Store Setup & Theme Customization",
-        description: "Branded, fast-loading Shopify storefronts tailored to your product catalog.",
-      },
-      {
-        title: "Product Listings, Payments & Shipping",
-        description: "Organized collections, product pages, checkout settings and essential apps.",
-      },
-      {
-        title: "Conversion Optimization",
-        description: "Refining layouts, trust signals, speed and cart flows to increase store sales.",
+        title: "Shopify Store Design",
+        description:
+          "We design user-friendly Shopify stores that showcase products clearly and provide a smooth shopping experience. The store is structured to reflect your brand, work across devices and make it easier for customers to browse and purchase.",
+        points: [
+          "Shopify store setup",
+          "Theme customization and store design",
+          "Product and collection page setup",
+          "Navigation and mobile responsiveness",
+        ],
       },
     ],
   },
   {
     id: "web-development",
     title: "Website Design & Development",
-    shortDesc: "Custom-coded websites, full-stack web apps, portals and CRMs.",
+    shortDesc: "Business websites, custom-coded platforms, web apps and tailored CRMs.",
     description:
-      "Scalable custom-coded websites, modern web applications and tailored CRM systems engineered for performance, reliability and business automation.",
-    audience: "Businesses, startups and teams needing custom digital platforms",
+      "Professional websites, custom-coded platforms, web applications and tailored CRM systems planned around your brand identity, specific requirements and business objectives.",
+    audience: "Businesses, startups and teams needing reliable digital platforms",
     leadIcon: Code2,
     glow: "from-[#1d4ed8]/22 via-[#c9157f]/10 to-transparent",
     iconColor: "text-[#f472b6]",
@@ -156,16 +175,37 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     accentBorder: "border-l-[#1d4ed8]",
     items: [
       {
+        title: "Website Design & Development",
+        description:
+          "We design and develop professional websites that represent your business and make it easy for visitors to find information or contact you. Each website is planned around your brand identity, content and business objectives.",
+        points: [
+          "Website structure and visual design",
+          "Responsive development for different devices",
+          "Essential business pages",
+          "Contact forms and required integrations",
+        ],
+      },
+      {
         title: "Custom-Coded Websites",
-        description: "SEO-ready business sites and landing pages built with Next.js, React and modern stacks.",
+        description:
+          "We build custom-coded websites for businesses that need tailored layouts, features or functionality beyond standard website templates. Each project is developed according to its specific requirements, with attention to usability, performance and scalability.",
+        points: [
+          "Custom front-end and back-end development",
+          "Tailored features and functionality",
+          "Third-party and API integrations",
+          "Responsive design and performance optimization",
+        ],
       },
       {
-        title: "Web Applications & Portals",
-        description: "Full-stack web apps, client/student dashboards and scalable database-backed platforms.",
-      },
-      {
-        title: "Custom CRMs & Integrations",
-        description: "Tailored CRM pipelines, admin panels, APIs, WhatsApp lead flows and automation.",
+        title: "Web Applications & Custom CRMs",
+        description:
+          "We also engineer tailored web applications, portals and CRM dashboards that streamline workflows, manage leads and connect seamlessly with your business tools.",
+        points: [
+          "Full-stack web applications and client portals",
+          "Custom CRM pipelines and admin panels",
+          "Workflow automation and reporting",
+          "Database design, auth and cloud deployment",
+        ],
       },
     ],
   },
@@ -221,7 +261,8 @@ export function V2ServicesSection({
       const wrap = mobileWrapRef.current;
       if (!wrap || window.innerWidth >= 1024) return;
       const rect = wrap.getBoundingClientRect();
-      const scrollable = Math.max(1, wrap.offsetHeight - window.innerHeight);
+      // Finish Card 5 at ~84% of sticky range so it rests fully pinned before unpinning
+      const scrollable = Math.max(1, (wrap.offsetHeight - window.innerHeight) * 0.84);
       target = Math.max(0, Math.min(1, -rect.top / scrollable)) * (count - 1);
     };
 
@@ -233,7 +274,7 @@ export function V2ServicesSection({
         running = false;
         return;
       }
-      current += diff * 0.14;
+      current += diff * 0.18;
       setSmoothPos(current);
       rafId = requestAnimationFrame(tick);
     };
@@ -267,14 +308,20 @@ export function V2ServicesSection({
     const cat = SERVICE_CATEGORIES[activeMobileIdx];
     const activeBtn = cat ? tabRefs.current[cat.id] : null;
     if (!container || !activeBtn) return;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const centered =
+      activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
+    const targetLeft =
+      activeMobileIdx === 0
+        ? 0
+        : activeMobileIdx === count - 1
+          ? maxScroll
+          : Math.max(0, Math.min(maxScroll, centered));
     container.scrollTo({
-      left: Math.max(
-        0,
-        activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2
-      ),
+      left: targetLeft,
       behavior: "smooth",
     });
-  }, [activeMobileIdx]);
+  }, [activeMobileIdx, count]);
 
   const scrollToCategory = (id: string) => {
     document
@@ -287,7 +334,7 @@ export function V2ServicesSection({
     const wrap = mobileWrapRef.current;
     if (!wrap) return;
     const wrapTop = wrap.getBoundingClientRect().top + window.scrollY;
-    const scrollable = Math.max(1, wrap.offsetHeight - window.innerHeight);
+    const scrollable = Math.max(1, (wrap.offsetHeight - window.innerHeight) * 0.84);
     window.scrollTo({
       top: wrapTop + (idx / Math.max(1, count - 1)) * scrollable,
       behavior: "smooth",
@@ -332,7 +379,7 @@ export function V2ServicesSection({
 
             <div
               ref={mobileNavRef}
-              className="mt-4 flex w-full min-w-0 gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="mt-4 flex w-full min-w-0 gap-2 overflow-x-auto pr-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {SERVICE_CATEGORIES.map((category, idx) => {
                 const active = idx === activeMobileIdx;
@@ -367,7 +414,7 @@ export function V2ServicesSection({
               />
             </div>
 
-            <div className={cn("relative mt-5 w-full", isCompact ? "h-[275px]" : "h-[415px]")}>
+            <div className={cn("relative mt-5 w-full overflow-hidden rounded-[26px]", isCompact ? "h-[285px]" : "h-[455px]")}>
               {SERVICE_CATEGORIES.map((cat, idx) => {
                 const delta = idx - smoothPos;
                 const absDelta = Math.abs(delta);
@@ -387,7 +434,10 @@ export function V2ServicesSection({
                       pointerEvents: absDelta < 0.45 ? "auto" : "none",
                       visibility: absDelta < 1.35 ? "visible" : "hidden",
                     }}
-                    className="absolute inset-x-0 top-0 overflow-hidden rounded-[24px] border border-black/[0.08] bg-white p-6 shadow-[0_20px_50px_rgba(24,16,48,0.1)] will-change-transform"
+                    className={cn(
+                      "absolute inset-x-0 top-0 overflow-hidden rounded-[24px] border border-black/[0.08] bg-white p-5 shadow-[0_20px_50px_rgba(24,16,48,0.1)] will-change-transform sm:p-6",
+                      !isCompact && "max-h-[455px] overflow-y-auto [scrollbar-width:thin]"
+                    )}
                   >
                     <div
                       aria-hidden="true"
@@ -399,14 +449,14 @@ export function V2ServicesSection({
 
                     <div className="relative z-10">
                       <div className="flex items-start justify-between gap-3">
-                        <span className="v2-icon-ring h-16 w-16 shrink-0">
+                        <span className="v2-icon-ring h-14 w-14 shrink-0 sm:h-16 sm:w-16">
                           <span className="bg-[#0d1020]">
-                            <LeadIcon className={cn("h-7 w-7", cat.iconColor)} strokeWidth={1.9} />
+                            <LeadIcon className={cn("h-6 w-6 sm:h-7 sm:w-7", cat.iconColor)} strokeWidth={1.9} />
                           </span>
                         </span>
 
                         {!isCompact && (
-                          <div className="flex w-[156px] shrink-0 flex-col gap-2">
+                          <div className="flex w-[152px] shrink-0 flex-col gap-2">
                             <a
                               href={waHref}
                               target="_blank"
@@ -441,28 +491,30 @@ export function V2ServicesSection({
                         )}
                       </div>
 
-                      <h3 className="mt-4 text-[22px] font-extrabold tracking-[-0.025em] text-[#0d1020]">
+                      <h3 className="mt-3.5 text-[21px] leading-tight font-extrabold tracking-[-0.025em] text-[#0d1020] sm:text-[22px]">
                         {cat.title}
                       </h3>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5e596a]">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#5e596a] sm:text-[13.5px]">
                         {isCompact ? cat.shortDesc : cat.description}
                       </p>
 
                       {isCompact ? (
                         <>
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {cat.items.map((item) => (
-                              <span
-                                key={item.title}
-                                className="rounded-full border border-black/[0.08] bg-[#faf9fc] px-3 py-1 text-[11.5px] font-medium text-[#3f3a4d]"
-                              >
-                                {item.title}
-                              </span>
-                            ))}
+                          <div className="mt-3.5 flex flex-wrap gap-1.5">
+                            {(cat.items.length === 1 ? cat.items[0]!.points : cat.items.map((i) => i.title)).map(
+                              (label) => (
+                                <span
+                                  key={label}
+                                  className="rounded-full border border-black/[0.08] bg-[#faf9fc] px-3 py-1 text-[11px] font-medium text-[#3f3a4d]"
+                                >
+                                  {label}
+                                </span>
+                              )
+                            )}
                           </div>
                           <Link
                             href={`/services#service-cat-${cat.id}`}
-                            className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold"
+                            className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold"
                             style={{ color: cat.accentHex }}
                           >
                             <span>Explore {cat.title}</span>
@@ -472,11 +524,34 @@ export function V2ServicesSection({
                       ) : (
                         <div className="mt-4 divide-y divide-black/[0.07] border-t border-black/[0.07]">
                           {cat.items.map((item) => (
-                            <div key={item.title} className="py-2.5">
-                              <p className="text-[14px] font-bold text-[#0d1020]">{item.title}</p>
-                              <p className="mt-0.5 text-[12px] leading-snug text-[#5e596a]">
-                                {item.description}
-                              </p>
+                            <div key={item.title} className="py-3">
+                              {cat.items.length > 1 && (
+                                <>
+                                  <p className="text-[14px] font-bold text-[#0d1020]">
+                                    {item.title}
+                                  </p>
+                                  <p className="mt-0.5 text-[12px] leading-[1.55] text-[#5e596a]">
+                                    {item.description}
+                                  </p>
+                                </>
+                              )}
+                              <ul
+                                className={cn(
+                                  "grid gap-1.5 text-[12px] text-[#353140]",
+                                  cat.items.length > 1 && "mt-2"
+                                )}
+                              >
+                                {item.points.map((point) => (
+                                  <li key={point} className="flex items-start gap-2">
+                                    <span
+                                      aria-hidden="true"
+                                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                                      style={{ backgroundColor: cat.accentHex }}
+                                    />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
                             </div>
                           ))}
                         </div>
@@ -527,7 +602,7 @@ export function V2ServicesSection({
                     type="button"
                     onClick={() => scrollToCategory(category.id)}
                     className={cn(
-                      "cursor-pointer border-l-2 px-4 py-3 text-left text-[15.5px] whitespace-nowrap transition-all duration-300",
+                      "cursor-pointer border-l-2 px-4 py-3 text-left text-[15px] leading-snug transition-all duration-300",
                       isActive
                         ? cn("translate-x-1.5 font-semibold text-[#0d1020]", category.accentBorder)
                         : "border-l-transparent font-normal text-[#8e889a] hover:text-[#0d1020]"
@@ -596,14 +671,16 @@ export function V2ServicesSection({
                         </p>
 
                         <div className="mt-5 flex flex-wrap gap-2">
-                          {cat.items.map((item) => (
-                            <span
-                              key={item.title}
-                              className="rounded-full border border-black/[0.08] bg-[#faf9fc] px-3.5 py-1.5 text-[12px] font-medium text-[#433e52]"
-                            >
-                              {item.title}
-                            </span>
-                          ))}
+                          {(cat.items.length === 1 ? cat.items[0]!.points : cat.items.map((i) => i.title)).map(
+                            (label) => (
+                              <span
+                                key={label}
+                                className="rounded-full border border-black/[0.08] bg-[#faf9fc] px-3.5 py-1.5 text-[12px] font-medium text-[#433e52]"
+                              >
+                                {label}
+                              </span>
+                            )
+                          )}
                         </div>
                       </div>
                     </div>
@@ -686,16 +763,37 @@ export function V2ServicesSection({
                     </div>
                   </div>
 
-                  {/* Clean Hairline Scope List (NO repeated Get a quote, NO prices, NO numbers!) */}
+                  {/* Clean Hairline Scope List — Exact PDF Descriptions + Bullets */}
                   <div className="mt-8 divide-y divide-black/[0.08] border-y border-black/[0.08]">
                     {cat.items.map((item) => (
-                      <div key={item.title} className="py-5">
-                        <h3 className="text-[16.5px] font-bold tracking-[-0.015em] text-[#0d1020]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 max-w-[600px] text-[14px] leading-relaxed text-[#5e596a]">
-                          {item.description}
-                        </p>
+                      <div key={item.title} className="py-6">
+                        {cat.items.length > 1 && (
+                          <>
+                            <h3 className="text-[17.5px] font-bold tracking-[-0.015em] text-[#0d1020]">
+                              {item.title}
+                            </h3>
+                            <p className="mt-1.5 max-w-[640px] text-[14.5px] leading-[1.68] text-[#5e596a]">
+                              {item.description}
+                            </p>
+                          </>
+                        )}
+                        <ul
+                          className={cn(
+                            "grid gap-x-6 gap-y-2.5 text-[14px] text-[#353140] sm:grid-cols-2",
+                            cat.items.length > 1 && "mt-4"
+                          )}
+                        >
+                          {item.points.map((point) => (
+                            <li key={point} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: cat.accentHex }}
+                              />
+                              <span className="leading-[1.55]">{point}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     ))}
                   </div>
