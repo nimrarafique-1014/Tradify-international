@@ -365,7 +365,7 @@ export function ContactHub() {
                   </p>
                   <h2 className="mt-1.5 text-[clamp(1.65rem,3.2vw,2.4rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
                     Subscribe for{" "}
-                    <span className="tradify-word-gradient">exclusive updates.</span>
+                    <span className="tradify-word-gradient-dark">exclusive updates.</span>
                   </h2>
                   <p className="mt-2 text-[13.5px] text-white/65">
                     Launches, institute cohorts, workshops &amp; insights. Zero spam.

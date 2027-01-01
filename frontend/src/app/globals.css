@@ -43,6 +43,17 @@ body {
   color: transparent;
 }
 
+/* Luminous multicolor gradient tuned for dark purple surfaces */
+.v2-dark-band .tradify-word-gradient,
+footer .tradify-word-gradient,
+.tradify-word-gradient-dark {
+  background-image: linear-gradient(95deg, #60a5fa 0%, #e0b4ff 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(216, 180, 254, 0.28));
+}
+
 .tradify-btn-gradient {
   background-image: linear-gradient(95deg, #1649b8 0%, #5b1fa0 55%, #c9157f 100%);
 }
