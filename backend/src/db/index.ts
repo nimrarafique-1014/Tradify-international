@@ -149,6 +149,13 @@ export async function ensureDatabaseSchema(): Promise<boolean> {
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
         CREATE INDEX IF NOT EXISTS subscribers_created_at_idx ON subscribers (created_at);
+
+        CREATE TABLE IF NOT EXISTS admin_users (
+          id SERIAL PRIMARY KEY,
+          email VARCHAR(180) NOT NULL UNIQUE,
+          password_hash TEXT NOT NULL,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
       `)
     )
       .then(() => true)

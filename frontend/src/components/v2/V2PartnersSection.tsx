@@ -75,7 +75,7 @@ export function V2PartnersSection() {
     <section
       id="partners"
       aria-labelledby="v2-partners-heading"
-      className="relative z-10 w-full overflow-x-clip pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-10 lg:pb-18"
+      className="relative z-10 w-full overflow-x-clip pt-6 pb-14 sm:pt-8 sm:pb-16"
     >
       <div className="mx-auto max-w-[1160px] px-4 text-center sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-[290px] items-center justify-center gap-3">

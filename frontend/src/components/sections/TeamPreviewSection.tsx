@@ -34,7 +34,7 @@ export function TeamPreviewSection() {
     <section
       id="team"
       aria-labelledby="team-preview-heading"
-      className="relative border-t border-black/[0.07] bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+      className="relative border-t border-black/[0.07] bg-white px-4 pt-14 pb-8 sm:px-6 sm:pt-16 sm:pb-10 lg:px-8"
     >
       <div className="mx-auto max-w-[1160px]">
         <div className="text-center">

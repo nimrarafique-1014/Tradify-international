@@ -1,31 +1,103 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Plus, X } from "lucide-react";
+import { GraduationCap, MessageCircle, Plus, X } from "lucide-react";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
 const FAQS = [
   {
-    q: "How do we start a project with Tradify International?",
-    a: "Open Start a Project, share your brief in under two minutes, and continue directly on WhatsApp with our team for scope and timelines.",
+    q: "What services does Tradify International offer?",
+    a: "We deliver Branding, Content Creation & Video Production, Social Media Marketing & Paid Ads, Shopify Store Designing, and Website Design & Development (including custom-coded sites, web apps, and CRMs).",
+    isCourse: false,
   },
   {
-    q: "Do you work with international clients outside Pakistan?",
-    a: "Yes. Based in Faisalabad, our branding, web design, e-commerce and marketing workflows are built for international time zones and standards.",
+    q: "How do your digital marketing services help grow my business?",
+    a: "We combine clear content planning, profile optimization, targeted Facebook/Instagram campaigns, and ongoing performance monitoring to improve visibility and turn attention into real inquiries.",
+    isCourse: false,
   },
   {
-    q: "Are institute courses separate from agency services?",
-    a: "Yes. Tradify Institute runs mentor-led practical tracks inside our agency ecosystem, with its own dedicated registration form on the Courses page.",
+    q: "Do you also offer website development services?",
+    a: "Yes. We design and build responsive business websites, custom-coded Next.js platforms, full-stack web applications, client portals, and tailored CRM systems.",
+    isCourse: false,
   },
   {
-    q: "Can we combine branding, web and marketing in one project?",
-    a: "Yes. Most clients combine identity, website or storefront development and growth campaigns into one aligned roadmap.",
+    q: "What is your process to start a project?",
+    a: "Simply click Start a Project or message us on WhatsApp with your goals. We review your brief, align on scope and timeline, and move directly into strategy and execution.",
+    isCourse: false,
   },
   {
-    q: "How do we get a quote or fee details?",
-    a: "Every service and course links straight to WhatsApp so you get a clear, tailored quote or batch fee without waiting days for emails.",
+    q: "How can I get a proposal or quote?",
+    a: "Use the Get a quote button on any service or submit the project brief form on our Services page. Our team responds quickly with a tailored proposal for your exact scope.",
+    isCourse: false,
+  },
+  {
+    q: "Do you offer training courses?",
+    a: "Yes! Our institute offers 9 practical tracks — Digital Marketing with AI, Shopify, Generative AI, Amazon, eBay, Etsy, Forex Trading, Office Management, and YouTube AI Automation.",
+    isCourse: true,
   },
 ];
+
+/** Clean executive speech-bubble '?' + white '•••' bubble styled in Tradify brand colors */
+function FaqSpeechIllustration() {
+  return (
+    <svg
+      viewBox="0 0 260 160"
+      fill="none"
+      aria-hidden="true"
+      className="mt-7 h-auto w-[195px] sm:w-[220px]"
+    >
+      <defs>
+        <linearGradient id="faqBrandBubble" x1="20" y1="16" x2="155" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1649b8" />
+          <stop offset="52%" stopColor="#5b1fa0" />
+          <stop offset="100%" stopColor="#c9157f" />
+        </linearGradient>
+        <linearGradient id="faqSheen" x1="30" y1="20" x2="130" y2="95" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+        <filter id="faqDropDark" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#000000" floodOpacity="0.45" />
+        </filter>
+      </defs>
+
+      {/* Crisp minimal accent strokes */}
+      <path d="M162 28L169 12" stroke="#c9157f" strokeWidth="4.8" strokeLinecap="round" />
+      <path d="M177 40L195 28" stroke="#8b5cf6" strokeWidth="4.8" strokeLinecap="round" />
+      <path d="M184 58L202 56" stroke="#3b82f6" strokeWidth="4.8" strokeLinecap="round" />
+
+      {/* Brand gradient '?' speech bubble */}
+      <g filter="url(#faqDropDark)">
+        <path
+          d="M28 52C28 34.3269 42.3269 20 60 20H126C143.673 20 158 34.3269 158 52V92C158 109.673 143.673 124 126 124H68L42 146V124H60C42.3269 124 28 109.673 28 92V52Z"
+          fill="url(#faqBrandBubble)"
+        />
+        <path
+          d="M36 53C36 39.7452 46.7452 29 60 29H124C135.5 29 145 36.8 147.4 47.4C118 42 78 52 38 78V53Z"
+          fill="url(#faqSheen)"
+        />
+        <path
+          d="M78 59C78 49.6 85.2 43 95 43C104.8 43 112 49 112 57.6C112 65.2 106.5 69.6 100.8 72.8C96.8 75.1 95 77.8 95 82.2V84"
+          stroke="#ffffff"
+          strokeWidth="11.5"
+          strokeLinecap="round"
+        />
+        <circle cx="95" cy="102" r="6.5" fill="#ffffff" />
+      </g>
+
+      {/* Overlapping crisp white '•••' bubble */}
+      <g filter="url(#faqDropDark)">
+        <path
+          d="M132 102C132 86.536 144.536 74 160 74H208C223.464 74 236 86.536 236 102V114C236 129.464 223.464 142 208 142H199L214 156L184 142H160C144.536 142 132 129.464 132 114V102Z"
+          fill="#ffffff"
+        />
+        <circle cx="163" cy="108" r="6" fill="#1649b8" />
+        <circle cx="184" cy="108" r="6" fill="#5b1fa0" />
+        <circle cx="205" cy="108" r="6" fill="#c9157f" />
+      </g>
+    </svg>
+  );
+}
 
 export function V2FaqSection() {
   const [openIdx, setOpenIdx] = useState<number>(0);
@@ -37,7 +109,7 @@ export function V2FaqSection() {
     <section
       id="faqs"
       aria-labelledby="v2-faq-heading"
-      className="v2-dark-band relative z-10 overflow-hidden bg-[#0d1020] px-4 py-20 text-white sm:px-6 sm:py-26 lg:px-8"
+      className="v2-dark-band relative z-10 overflow-hidden bg-[#0d1020] px-4 py-20 text-white sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Subtle quiet radial hint matching Tradify logo colors */}
       <div
@@ -49,9 +121,8 @@ export function V2FaqSection() {
         className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#1649b8]/14 blur-[110px]"
       />
 
-      <div className="relative z-10 mx-auto grid max-w-[1220px] gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left Fixed Editorial Heading + Green WhatsApp Button (exact reference layout) */}
-        <div className="lg:col-span-5">
+      <div className="relative z-10 mx-auto grid max-w-[1220px] items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-12">
           <p className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.22em] text-[#f472b6] uppercase">
             <span className="h-[2px] w-5 rounded-full bg-[#f472b6]" />
             FAQ
@@ -59,42 +130,60 @@ export function V2FaqSection() {
 
           <h2
             id="v2-faq-heading"
-            className="mt-4 text-[clamp(2.5rem,5vw,4rem)] leading-[0.98] font-extrabold tracking-[-0.04em] text-white"
+            className="mt-4 text-[clamp(2.2rem,4.6vw,3.45rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-white"
           >
-            Quick
-            <span className="tradify-word-gradient block">answers.</span>
+            Quick Answers
+            <span className="tradify-word-gradient block pb-[0.08em]">
+              to Our Services
+            </span>
           </h2>
 
-          <p className="mt-5 max-w-[360px] text-[14.5px] leading-[1.7] text-white/62">
-            Projects, timelines, courses and international onboarding. Still
-            have a question? Our team replies fast on WhatsApp.
+          <p className="mt-4 max-w-[380px] text-[14.5px] leading-[1.7] text-white/65">
+            Find clear and simple answers to the most common questions about our
+            services, process and training courses.
           </p>
+
+          <FaqSpeechIllustration />
 
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#22c55e] px-6 py-3 text-[14px] font-bold text-[#08130c] transition hover:bg-[#1fb356]"
+            className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#22c55e] px-6 py-3 text-[14px] font-bold text-[#08130c] transition hover:bg-[#1fb356]"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
             <span>Ask a question</span>
           </a>
         </div>
 
-        {/* Right Clean Hairline Accordion with Circular + / × Controls */}
-        <div className="divide-y divide-white/10 border-t border-white/10 lg:col-span-7 lg:border-t-0">
+        {/* Right Clean Glass-Bordered Rows on Executive Dark Slate */}
+        <div className="space-y-2.5 lg:col-span-7">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div key={faq.q} className="border-b border-white/10">
+              <div
+                key={faq.q}
+                className={cn(
+                  "overflow-hidden rounded-2xl border transition-all duration-300",
+                  isOpen
+                    ? "border-white/25 bg-white/[0.08]"
+                    : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]"
+                )}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-5 py-6 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left sm:px-6 sm:py-5"
                 >
-                  <span className="text-[16px] leading-snug font-bold tracking-[-0.015em] text-white sm:text-[18px]">
-                    {faq.q}
+                  <span className="flex items-center gap-3 text-[15px] leading-snug font-bold tracking-[-0.01em] text-white sm:text-[16.5px]">
+                    {faq.isCourse && (
+                      <GraduationCap
+                        className="h-5 w-5 shrink-0 text-[#f472b6]"
+                        strokeWidth={2}
+                      />
+                    )}
+                    <span>{faq.q}</span>
                   </span>
 
                   <span
@@ -102,7 +191,7 @@ export function V2FaqSection() {
                       "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
                       isOpen
                         ? "tradify-btn-gradient text-white shadow-[0_6px_18px_rgba(201,21,127,0.35)]"
-                        : "bg-white/[0.08] text-[#f472b6] hover:bg-white/[0.14]"
+                        : "bg-white/[0.08] text-[#f472b6]"
                     )}
                     aria-hidden="true"
                   >
@@ -115,7 +204,7 @@ export function V2FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <p className="max-w-[600px] pb-6 text-[14.5px] leading-[1.72] text-white/65">
+                  <p className="px-5 pb-5 text-[14px] leading-[1.7] text-white/68 sm:px-6">
                     {faq.a}
                   </p>
                 )}

@@ -1,6 +1,9 @@
 import crypto from "node:crypto";
 import type { FastifyReply, FastifyRequest } from "fastify";
+import { eq } from "drizzle-orm";
 import { env } from "../config/env.js";
+import { db, ensureDatabaseSchema, withDbRetry } from "../db/index.js";
+import { adminUsers } from "../db/schema.js";
 
 export const SESSION_COOKIE_NAME = "tradify_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
@@ -21,10 +24,63 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
+export function hashPasswordScrypt(password: string): string {
+  const salt = crypto.randomBytes(16);
+  const derived = crypto.scryptSync(password, salt, 64);
+  return `${salt.toString("hex")}:${derived.toString("hex")}`;
+}
+
+export function verifyScryptHash(password: string, storedHash: string): boolean {
+  if (!storedHash || !storedHash.includes(":")) return false;
+  const [saltHex, keyHex] = storedHash.split(":");
+  if (!saltHex || !keyHex) return false;
+  try {
+    const salt = Buffer.from(saltHex, "hex");
+    const expectedKey = Buffer.from(keyHex, "hex");
+    const derivedKey = crypto.scryptSync(password, salt, expectedKey.length);
+    return (
+      derivedKey.length === expectedKey.length &&
+      crypto.timingSafeEqual(derivedKey, expectedKey)
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Verify plaintext password against either:
- *  - ADMIN_PASSWORD_HASH (scrypt format: "saltHex:derivedHex"), OR
- *  - ADMIN_PASSWORD (constant-time SHA-256 comparison).
+ * Verify plaintext password against:
+ *  1) PostgreSQL `admin_users` scrypt hash (persists across password changes & redeploys), OR
+ *  2) Fallback to env `ADMIN_PASSWORD_HASH` / `ADMIN_PASSWORD`.
+ */
+export async function verifyAdminCredentialsWithDb(
+  email: string,
+  password: string
+): Promise<boolean> {
+  const normalizedEmail = email.trim().toLowerCase();
+
+  if (env.isDatabaseConfigured) {
+    try {
+      await ensureDatabaseSchema();
+      const [dbAdmin] = await withDbRetry(() =>
+        db
+          .select({ email: adminUsers.email, passwordHash: adminUsers.passwordHash })
+          .from(adminUsers)
+          .where(eq(adminUsers.email, normalizedEmail))
+          .limit(1)
+      );
+      if (dbAdmin) {
+        return verifyScryptHash(password, dbAdmin.passwordHash);
+      }
+    } catch {
+      // Fall back to env credentials if DB check fails transiently
+    }
+  }
+
+  return verifyAdminCredentials(email, password);
+}
+
+/**
+ * Synchronous env-based verification helper.
  */
 export function verifyAdminCredentials(email: string, password: string): boolean {
   const normalizedEmail = email.trim().toLowerCase();
@@ -34,19 +90,7 @@ export function verifyAdminCredentials(email: string, password: string): boolean
   }
 
   if (env.ADMIN_PASSWORD_HASH && env.ADMIN_PASSWORD_HASH.includes(":")) {
-    const [saltHex, keyHex] = env.ADMIN_PASSWORD_HASH.split(":");
-    if (!saltHex || !keyHex) return false;
-    try {
-      const salt = Buffer.from(saltHex, "hex");
-      const expectedKey = Buffer.from(keyHex, "hex");
-      const derivedKey = crypto.scryptSync(password, salt, expectedKey.length);
-      return (
-        derivedKey.length === expectedKey.length &&
-        crypto.timingSafeEqual(derivedKey, expectedKey)
-      );
-    } catch {
-      return false;
-    }
+    return verifyScryptHash(password, env.ADMIN_PASSWORD_HASH);
   }
 
   if (!env.ADMIN_PASSWORD) {

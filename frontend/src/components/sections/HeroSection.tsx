@@ -2,7 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  CandlestickChart,
+  Code2,
+  Megaphone,
+  Palette,
+  PenTool,
+  Search,
+  ShoppingBag,
+  TrendingUp,
+} from "lucide-react";
 import { V2Navbar } from "@/components/v2/V2Navbar";
 import {
   V2_DESKTOP_ANCHORS,
@@ -24,16 +34,16 @@ const HERO_PHRASES = [
   "lasting impact",
 ] as const;
 
-/* Clean curved-arc ticker items */
+/* Clean bold curved-arc ticker items with prominent saturated icons */
 const ARC_ITEMS = [
-  { label: "Trading", style: "dark" },
-  { label: "Branding & Ads", style: "pill" },
-  { label: "Digital Marketing", style: "dark" },
-  { label: "UI / UX", style: "muted" },
-  { label: "E-Commerce", style: "dark" },
-  { label: "Web Design", style: "pill" },
-  { label: "SEO", style: "dark" },
-  { label: "Growth", style: "muted" },
+  { label: "Trading", icon: CandlestickChart, iconColor: "text-[#1246b5]" },
+  { label: "Branding & Ads", icon: Palette, iconColor: "text-[#be1272]" },
+  { label: "Digital Marketing", icon: Megaphone, iconColor: "text-[#5b1fa0]" },
+  { label: "UI / UX", icon: PenTool, iconColor: "text-[#0f172a]" },
+  { label: "E-Commerce", icon: ShoppingBag, iconColor: "text-[#1246b5]" },
+  { label: "Web Design", icon: Code2, iconColor: "text-[#5b1fa0]" },
+  { label: "SEO", icon: Search, iconColor: "text-[#be1272]" },
+  { label: "Growth", icon: TrendingUp, iconColor: "text-[#0e7a3a]" },
 ] as const;
 
 export function HeroSection({ previewMode = false }: HeroSectionProps) {
@@ -221,22 +231,22 @@ export function HeroSection({ previewMode = false }: HeroSectionProps) {
               aria-hidden={dup === 1}
               className="marquee-group gap-10 pr-10 sm:gap-14 sm:pr-14"
             >
-              {repeatedItems.map((item, idx) => (
-                <span
-                  key={`${dup}-${item.label}-${idx}`}
-                  className={cn(
-                    "shrink-0 tracking-[-0.02em] whitespace-nowrap select-none",
-                    item.style === "dark" &&
-                      "text-[18px] font-bold text-[#0f0d15] sm:text-[21px]",
-                    item.style === "muted" &&
-                      "text-[17px] font-semibold text-[#6f697d] sm:text-[20px]",
-                    item.style === "pill" &&
-                      "rounded-full border border-black/12 bg-white px-4 py-1 text-[13px] font-semibold text-[#0f0d15] shadow-[0_4px_14px_rgba(24,16,48,0.06)] sm:text-[14px]"
-                  )}
-                >
-                  {item.label}
-                </span>
-              ))}
+              {repeatedItems.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <span
+                    key={`${dup}-${item.label}-${idx}`}
+                    className="inline-flex shrink-0 items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.025em] whitespace-nowrap text-[#0f0d15] select-none sm:text-[23px]"
+                  >
+                    <Icon
+                      className={cn("h-6.5 w-6.5 shrink-0 sm:h-7.5 sm:w-7.5", item.iconColor)}
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
+                  </span>
+                );
+              })}
             </div>
           ))}
         </div>
