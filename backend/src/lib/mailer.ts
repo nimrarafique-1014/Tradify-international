@@ -1,3 +1,4 @@
+import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "../config/env.js";
 
 interface SendEmailInput {
@@ -10,8 +11,45 @@ interface SendEmailInput {
 
 export interface EmailSendResult {
   sent: boolean;
+  provider?: "smtp" | "resend";
   reason?: string;
   id?: string;
+}
+
+let cachedTransporter: Transporter | null = null;
+
+function getSmtpTransporter(): Transporter {
+  if (cachedTransporter) return cachedTransporter;
+
+  const isSecure =
+    typeof env.SMTP_SECURE === "boolean"
+      ? env.SMTP_SECURE
+      : env.SMTP_PORT === 465;
+
+  cachedTransporter = nodemailer.createTransport({
+    host: env.SMTP_HOST,
+    port: env.SMTP_PORT,
+    secure: isSecure,
+    auth: {
+      user: env.SMTP_USER,
+      pass: env.SMTP_PASS,
+    },
+    connectionTimeout: 15_000,
+    greetingTimeout: 15_000,
+    socketTimeout: 20_000,
+  });
+
+  return cachedTransporter;
+}
+
+function getFromHeader(): string {
+  if (env.EMAIL_FROM && !env.EMAIL_FROM.includes("your_email@")) {
+    return env.EMAIL_FROM;
+  }
+  if (env.SMTP_USER && !env.SMTP_USER.includes("your_email@")) {
+    return `Tradify International <${env.SMTP_USER}>`;
+  }
+  return "Tradify International <onboarding@resend.dev>";
 }
 
 function escapeHtml(value: string): string {
@@ -58,46 +96,81 @@ function row(label: string, value?: string | null): string {
 }
 
 export async function sendEmail(input: SendEmailInput): Promise<EmailSendResult> {
-  if (!env.RESEND_API_KEY || env.RESEND_API_KEY.includes("your_resend_api_key")) {
-    return { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
-  }
+  const from = getFromHeader();
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: env.EMAIL_FROM,
-        to: Array.isArray(input.to) ? input.to : [input.to],
+  // 1. Primary: GoDaddy Mailbox / Standard SMTP (nodemailer)
+  if (env.isSmtpConfigured) {
+    try {
+      const transporter = getSmtpTransporter();
+      const info = await transporter.sendMail({
+        from,
+        to: input.to,
         subject: input.subject,
         html: input.html,
         text: input.text,
-        ...(input.replyTo ? { reply_to: input.replyTo } : {}),
-      }),
-    });
-
-    const data = (await res.json().catch(() => ({}))) as {
-      id?: string;
-      message?: string;
-    };
-
-    if (!res.ok) {
+        ...(input.replyTo ? { replyTo: input.replyTo } : {}),
+      });
+      return { sent: true, provider: "smtp", id: info.messageId };
+    } catch (err) {
       return {
         sent: false,
-        reason: data.message ?? `RESEND_HTTP_${res.status}`,
+        provider: "smtp",
+        reason: err instanceof Error ? err.message : "SMTP_SEND_FAILED",
       };
     }
-
-    return { sent: true, id: data.id };
-  } catch (err) {
-    return {
-      sent: false,
-      reason: err instanceof Error ? err.message : "EMAIL_SEND_FAILED",
-    };
   }
+
+  // 2. Optional fallback: Resend HTTP API
+  if (env.RESEND_API_KEY && !env.RESEND_API_KEY.includes("your_resend_api_key")) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from,
+          to: Array.isArray(input.to) ? input.to : [input.to],
+          subject: input.subject,
+          html: input.html,
+          text: input.text,
+          ...(input.replyTo ? { reply_to: input.replyTo } : {}),
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        id?: string;
+        message?: string;
+      };
+
+      if (!res.ok) {
+        return {
+          sent: false,
+          provider: "resend",
+          reason: data.message ?? `RESEND_HTTP_${res.status}`,
+        };
+      }
+
+      return { sent: true, provider: "resend", id: data.id };
+    } catch (err) {
+      return {
+        sent: false,
+        provider: "resend",
+        reason: err instanceof Error ? err.message : "EMAIL_SEND_FAILED",
+      };
+    }
+  }
+
+  return { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
+}
+
+function canSendAdminEmail(): boolean {
+  return (
+    env.isEmailConfigured &&
+    Boolean(env.EMAIL_NOTIFY_TO) &&
+    !env.EMAIL_NOTIFY_TO.includes("your_email@")
+  );
 }
 
 export async function sendProjectInquiryNotification(inquiry: {
@@ -110,7 +183,7 @@ export async function sendProjectInquiryNotification(inquiry: {
   timeline?: string | null;
   message: string;
 }): Promise<EmailSendResult> {
-  if (!env.isEmailConfigured) {
+  if (!canSendAdminEmail()) {
     return { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
   }
 
@@ -161,7 +234,7 @@ export async function sendCourseEnrollmentNotification(enrollment: {
   mode: string;
   background?: string | null;
 }): Promise<EmailSendResult> {
-  if (!env.isEmailConfigured) {
+  if (!canSendAdminEmail()) {
     return { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
   }
 
@@ -206,7 +279,7 @@ export async function sendCourseEnrollmentNotification(enrollment: {
 export async function sendSubscriberWelcomeEmail(
   subscriberEmail: string
 ): Promise<EmailSendResult> {
-  if (!env.RESEND_API_KEY || env.RESEND_API_KEY.includes("your_resend_api_key")) {
+  if (!env.isSmtpConfigured && (!env.RESEND_API_KEY || env.RESEND_API_KEY.includes("your_resend_api_key"))) {
     return { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
   }
 

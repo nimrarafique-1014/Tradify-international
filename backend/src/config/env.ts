@@ -19,11 +19,19 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().optional().default(""),
   CLOUDINARY_API_SECRET: z.string().optional().default(""),
   CLOUDINARY_FOLDER: z.string().default("tradify"),
+  SMTP_HOST: z.string().optional().default(""),
+  SMTP_PORT: z.coerce.number().int().positive().optional().default(465),
+  SMTP_SECURE: z
+    .enum(["true", "false"])
+    .optional()
+    .transform((v) => v === "true"),
+  SMTP_USER: z.string().optional().default(""),
+  SMTP_PASS: z.string().optional().default(""),
   RESEND_API_KEY: z.string().optional().default(""),
   EMAIL_FROM: z
     .string()
     .optional()
-    .default("Tradify International <onboarding@resend.dev>"),
+    .default(""),
   EMAIL_NOTIFY_TO: z.string().optional().default(""),
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace"])
@@ -81,7 +89,14 @@ export const env = {
     !isPlaceholder(raw.CLOUDINARY_CLOUD_NAME, "your_cloud_name") &&
     !isPlaceholder(raw.CLOUDINARY_API_KEY, "your_api_key") &&
     !isPlaceholder(raw.CLOUDINARY_API_SECRET, "your_api_secret"),
+  isSmtpConfigured:
+    !isPlaceholder(raw.SMTP_HOST, "your_smtp_host") &&
+    !isPlaceholder(raw.SMTP_USER, "your_email@") &&
+    !isPlaceholder(raw.SMTP_PASS, "your_mailbox_password"),
   isEmailConfigured:
-    !isPlaceholder(raw.RESEND_API_KEY, "your_resend_api_key") &&
+    ((!isPlaceholder(raw.SMTP_HOST, "your_smtp_host") &&
+      !isPlaceholder(raw.SMTP_USER, "your_email@") &&
+      !isPlaceholder(raw.SMTP_PASS, "your_mailbox_password")) ||
+      !isPlaceholder(raw.RESEND_API_KEY, "your_resend_api_key")) &&
     !isPlaceholder(raw.EMAIL_NOTIFY_TO, "your_email"),
 };
