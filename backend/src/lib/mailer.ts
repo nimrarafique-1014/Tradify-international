@@ -85,16 +85,8 @@ function cleanPhoneForWa(phone: string): string {
   return digits;
 }
 
-function formatRef(prefix: "PRJ" | "CRS", id: number): string {
-  return `#${prefix}-${String(id).padStart(4, "0")}`;
-}
-
-function formatDate(d: Date = new Date()): string {
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+function formatCode(prefix: "P" | "C", id: number): string {
+  return `${prefix}${id}`;
 }
 
 /* ---------- Email UI Primitives (Table-Safe for Gmail, Outlook, Apple Mail) ---------- */
@@ -102,28 +94,30 @@ function formatDate(d: Date = new Date()): string {
 function buttonHtml(
   label: string,
   href: string,
-  variant: "primary" | "whatsapp" | "outline" = "primary"
+  variant: "primary" | "whatsapp" | "dark" | "outline" = "primary"
 ): string {
   const style =
     variant === "whatsapp"
       ? "background:#16a34a;color:#ffffff;border:1px solid #16a34a;"
-      : variant === "outline"
-        ? "background:#ffffff;color:#0f0d15;border:1px solid #d7d0e8;"
-        : "background:#5b1fa0;background-image:linear-gradient(120deg,#1649b8,#5b1fa0,#c9157f);color:#ffffff;border:1px solid #5b1fa0;";
+      : variant === "dark"
+        ? "background:#111114;color:#ffffff;border:1px solid #111114;"
+        : variant === "outline"
+          ? "background:#ffffff;color:#111114;border:1px solid #d7d0e8;"
+          : "background:#5b1fa0;background-image:linear-gradient(120deg,#1649b8,#5b1fa0,#c9157f);color:#ffffff;border:1px solid #5b1fa0;";
 
-  return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:0.01em;margin:4px 8px 4px 0;${style}">${escapeHtml(label)}</a>`;
+  return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;margin:4px 8px 4px 0;${style}">${escapeHtml(label)}</a>`;
 }
 
 function detailRow(label: string, value?: string | null): string {
   if (!value || !value.trim()) return "";
   return `<tr>
-    <td style="padding:9px 14px 9px 0;font-size:11px;font-weight:700;color:#6d677a;text-transform:uppercase;letter-spacing:0.08em;vertical-align:top;white-space:nowrap;border-bottom:1px solid #f0ecf8;">${escapeHtml(label)}</td>
-    <td style="padding:9px 0;font-size:14px;font-weight:600;color:#111114;vertical-align:top;border-bottom:1px solid #f0ecf8;">${escapeHtml(value)}</td>
+    <td style="padding:8px 14px 8px 0;font-size:11.5px;font-weight:700;color:#6d677a;text-transform:uppercase;letter-spacing:0.06em;vertical-align:top;white-space:nowrap;border-bottom:1px solid #f0ecf8;">${escapeHtml(label)}</td>
+    <td style="padding:8px 0;font-size:14px;font-weight:600;color:#111114;vertical-align:top;border-bottom:1px solid #f0ecf8;">${escapeHtml(value)}</td>
   </tr>`;
 }
 
 function statusPill(label: string, color: string, bg: string): string {
-  return `<span style="display:inline-block;padding:5px 12px;border-radius:999px;background:${bg};color:${color};font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">${escapeHtml(label)}</span>`;
+  return `<span style="display:inline-block;padding:4px 11px;border-radius:999px;background:${bg};color:${color};font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;">${escapeHtml(label)}</span>`;
 }
 
 interface TrackerStep {
@@ -156,26 +150,102 @@ function renderTracker(steps: TrackerStep[], activeKey: string, accentColor = "#
           : "#8b849b";
       const labelWeight = current ? "800" : done ? "700" : "600";
       const ring = current
-        ? `box-shadow:0 0 0 4px rgba(91,31,160,0.16);`
+        ? "box-shadow:0 0 0 4px rgba(91,31,160,0.16);"
         : "";
 
       return `<td width="${colWidth}" align="center" valign="top" style="padding:4px 2px;">
-        <div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:${dotBg};color:${dotColor};font-size:12px;font-weight:800;text-align:center;margin:0 auto;${ring}">${dotText}</div>
-        <div style="margin-top:7px;font-size:10.5px;line-height:1.25;font-weight:${labelWeight};color:${labelColor};text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(step.label)}</div>
+        <div style="width:28px;height:28px;line-height:28px;border-radius:50%;background:${dotBg};color:${dotColor};font-size:12px;font-weight:800;text-align:center;margin:0 auto;${ring}">${dotText}</div>
+        <div style="margin-top:6px;font-size:10px;line-height:1.25;font-weight:${labelWeight};color:${labelColor};text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(step.label)}</div>
       </td>`;
     })
     .join("");
 
-  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:18px 0;background:#faf8ff;border:1px solid #e6def7;border-radius:14px;padding:14px 8px;">
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:18px 0;background:#faf8ff;border:1px solid #e6def7;border-radius:14px;padding:12px 6px;">
     <tr>${cells}</tr>
   </table>`;
 }
 
-function renderEmailShell(opts: {
+/**
+ * Shared minimal footer — strictly single line as requested.
+ */
+const MINIMAL_FOOTER = `
+  <tr>
+    <td style="padding:16px 28px;background:#faf8ff;border-top:1px solid #ece6f8;text-align:center;">
+      <p style="margin:0;font-size:12px;font-weight:600;color:#4a4459;">Tradify International &middot; Digital Agency, Institute &amp; Trade</p>
+    </td>
+  </tr>`;
+
+/**
+ * ADMIN SHELL — Crisp dark slate minimal header with thin brand accent bar.
+ * Instantly distinguishable from customer/student emails.
+ */
+function renderAdminShell(opts: {
   badge: string;
   title: string;
   subtitle?: string;
-  refCode?: string;
+  code?: string;
+  bodyHtml: string;
+}): string {
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>${escapeHtml(opts.title)}</title>
+  </head>
+  <body style="margin:0;padding:24px 12px;background:#f3f4f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111114;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e4ec;border-radius:16px;overflow:hidden;">
+      <tr>
+        <td style="height:4px;background:#5b1fa0;background-image:linear-gradient(90deg,#1649b8,#5b1fa0,#c9157f);font-size:0;line-height:0;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td style="padding:20px 28px;background:#0f172a;color:#ffffff;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+            <tr>
+              <td width="48" valign="middle" style="padding-right:12px;">
+                <img src="${LOGO_URL}" width="40" height="40" alt="Tradify International" style="display:block;width:40px;height:40px;border-radius:50%;background:#ffffff;border:1.5px solid rgba(255,255,255,0.75);object-fit:cover;" />
+              </td>
+              <td valign="middle">
+                <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.14);color:#e2e8f0;font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">${escapeHtml(opts.badge)}</span>
+                <p style="margin:4px 0 0;font-size:11.5px;color:#94a3b8;">Admin Notification</p>
+              </td>
+              ${
+                opts.code
+                  ? `<td align="right" valign="middle" style="white-space:nowrap;">
+                      <span style="display:inline-block;padding:5px 12px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#f8fafc;font-size:13px;font-weight:800;letter-spacing:0.04em;">${escapeHtml(opts.code)}</span>
+                     </td>`
+                  : ""
+              }
+            </tr>
+          </table>
+          <h1 style="margin:16px 0 0;font-size:20px;line-height:1.25;font-weight:800;color:#ffffff;">${escapeHtml(opts.title)}</h1>
+          ${
+            opts.subtitle
+              ? `<p style="margin:6px 0 0;font-size:13px;line-height:1.45;color:#cbd5e1;">${escapeHtml(opts.subtitle)}</p>`
+              : ""
+          }
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:24px 28px;font-size:14px;line-height:1.65;color:#2f2a3b;">
+          ${opts.bodyHtml}
+        </td>
+      </tr>
+      ${MINIMAL_FOOTER}
+    </table>
+  </body>
+</html>`;
+}
+
+/**
+ * USER SHELL (Client / Student / Subscriber) — Warm Tradify gradient header.
+ * Clearly friendly, inviting, and distinct from internal admin emails.
+ */
+function renderUserShell(opts: {
+  badge: string;
+  title: string;
+  subtitle?: string;
+  code?: string;
   bodyHtml: string;
 }): string {
   return `<!doctype html>
@@ -186,60 +256,41 @@ function renderEmailShell(opts: {
     <title>${escapeHtml(opts.title)}</title>
   </head>
   <body style="margin:0;padding:24px 12px;background:#f4f1fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111114;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e5dcf7;border-radius:20px;overflow:hidden;box-shadow:0 12px 36px rgba(24,16,48,0.08);">
-      <!-- Brand Header -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5dcf7;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(24,16,48,0.07);">
       <tr>
         <td style="padding:26px 28px;background:#5b1fa0;background-image:linear-gradient(125deg,#1649b8 0%,#5b1fa0 54%,#c9157f 100%);color:#ffffff;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
             <tr>
-              <td width="56" valign="middle" style="padding-right:14px;">
-                <img src="${LOGO_URL}" width="48" height="48" alt="Tradify International" style="display:block;width:48px;height:48px;border-radius:50%;background:#ffffff;border:2px solid rgba(255,255,255,0.85);object-fit:cover;" />
+              <td width="52" valign="middle" style="padding-right:13px;">
+                <img src="${LOGO_URL}" width="44" height="44" alt="Tradify International" style="display:block;width:44px;height:44px;border-radius:50%;background:#ffffff;border:2px solid rgba(255,255,255,0.88);object-fit:cover;" />
               </td>
               <td valign="middle">
-                <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.88);">${escapeHtml(opts.badge)}</p>
-                <p style="margin:2px 0 0;font-size:16px;font-weight:800;letter-spacing:-0.01em;color:#ffffff;">Tradify International</p>
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.2);color:#ffffff;font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;">${escapeHtml(opts.badge)}</span>
+                <p style="margin:4px 0 0;font-size:14px;font-weight:700;color:#ffffff;">Tradify International</p>
               </td>
               ${
-                opts.refCode
+                opts.code
                   ? `<td align="right" valign="middle" style="white-space:nowrap;">
-                      <span style="display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,0.2);color:#ffffff;font-size:11px;font-weight:800;letter-spacing:0.06em;">${escapeHtml(opts.refCode)}</span>
+                      <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.22);color:#ffffff;font-size:13px;font-weight:800;letter-spacing:0.05em;">${escapeHtml(opts.code)}</span>
                      </td>`
                   : ""
               }
             </tr>
           </table>
-          <h1 style="margin:20px 0 0;font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-0.02em;color:#ffffff;">${escapeHtml(opts.title)}</h1>
+          <h1 style="margin:18px 0 0;font-size:22px;line-height:1.25;font-weight:800;letter-spacing:-0.015em;color:#ffffff;">${escapeHtml(opts.title)}</h1>
           ${
             opts.subtitle
-              ? `<p style="margin:8px 0 0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,0.9);">${escapeHtml(opts.subtitle)}</p>`
+              ? `<p style="margin:7px 0 0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,0.92);">${escapeHtml(opts.subtitle)}</p>`
               : ""
           }
         </td>
       </tr>
-
-      <!-- Content Body -->
       <tr>
-        <td style="padding:26px 28px;font-size:14.5px;line-height:1.68;color:#332d40;">
+        <td style="padding:24px 28px;font-size:14px;line-height:1.68;color:#332d40;">
           ${opts.bodyHtml}
         </td>
       </tr>
-
-      <!-- Footer -->
-      <tr>
-        <td style="padding:20px 28px;background:#faf8ff;border-top:1px solid #ece6f8;text-align:center;">
-          <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#111114;">Tradify International &middot; Digital Agency, Institute &amp; Trade</p>
-          <p style="margin:0 0 10px;font-size:11.5px;color:#6d677a;">Faisalabad, Pakistan &middot; Serving Worldwide &middot; ${formatDate()}</p>
-          <p style="margin:0;font-size:11.5px;">
-            <a href="${SITE_URL}" style="color:#5b1fa0;text-decoration:none;font-weight:600;">Website</a>
-            &nbsp;&middot;&nbsp;
-            <a href="${SITE_URL}/services" style="color:#5b1fa0;text-decoration:none;font-weight:600;">Services</a>
-            &nbsp;&middot;&nbsp;
-            <a href="${SITE_URL}/courses" style="color:#5b1fa0;text-decoration:none;font-weight:600;">Courses</a>
-            &nbsp;&middot;&nbsp;
-            <a href="${SITE_URL}/contact" style="color:#5b1fa0;text-decoration:none;font-weight:600;">Contact</a>
-          </p>
-        </td>
-      </tr>
+      ${MINIMAL_FOOTER}
     </table>
   </body>
 </html>`;
@@ -322,7 +373,7 @@ function isTransportReady(): boolean {
   );
 }
 
-/* ---------- Tracker Metadata ---------- */
+/* ---------- Status Tracker Config ---------- */
 
 const PROJECT_STEPS: TrackerStep[] = [
   { key: "new", label: "Received" },
@@ -339,9 +390,9 @@ const PROJECT_STATUS_META: Record<
     label: "Received",
     color: "#1d4ed8",
     bg: "#dbeafe",
-    headline: "Your project brief is in our queue",
+    headline: "Your project brief is received",
     message:
-      "Our agency team has received your inquiry and will review your goals and requirements shortly.",
+      "We've got your details and our team will review everything carefully.",
   },
   contacted: {
     label: "Contacted",
@@ -349,23 +400,23 @@ const PROJECT_STATUS_META: Record<
     bg: "#f3e8ff",
     headline: "Our team has reached out",
     message:
-      "We have reviewed your project brief and initiated contact to discuss scope, timeline, and next steps. Feel free to reply directly to this email or continue on WhatsApp.",
+      "We reviewed your brief and reached out to discuss scope, timeline, and next steps. Feel free to reply right here or message us on WhatsApp.",
   },
   qualified: {
-    label: "In Progress / Qualified",
+    label: "In Progress",
     color: "#c9157f",
     bg: "#fce7f3",
-    headline: "Your project inquiry is actively progressing",
+    headline: "Your project is moving forward",
     message:
-      "Great news — your brief has been qualified by our leadership team. We are preparing tailored recommendations, scope, and delivery milestones for you.",
+      "Your inquiry is now actively in progress. We're putting together clear recommendations and delivery milestones for you.",
   },
   closed: {
-    label: "Completed / Closed",
+    label: "Closed",
     color: "#15803d",
     bg: "#dcfce7",
-    headline: "Your inquiry status is now closed",
+    headline: "Your inquiry is now closed",
     message:
-      "This inquiry has been marked as completed/closed in our system. If you need any follow-up, revisions, or a new project brief, simply reply to this email anytime.",
+      "This request has been marked as completed/closed. Anytime you need follow-up support or a new project, just reply to this email.",
   },
 };
 
@@ -386,35 +437,35 @@ const COURSE_STATUS_META: Record<
     bg: "#dbeafe",
     headline: "Your course inquiry is received",
     message:
-      "Thank you for your interest in Tradify International Institute. Our admissions advisor will review your details and reach out shortly.",
+      "Thanks for reaching out! Our admissions team will review your request and share details shortly.",
   },
   contacted: {
     label: "Contacted",
     color: "#5b1fa0",
     bg: "#f3e8ff",
-    headline: "Our admissions desk has reached out",
+    headline: "Our team has contacted you",
     message:
-      "We have contacted you with batch timing, fee details, and syllabus guidance. Reply directly to this email or message us on WhatsApp if you have any questions.",
+      "We've shared batch timing, fee details, and course guidance. Reply directly if you have any questions.",
   },
   enrolled: {
     label: "Enrolled",
     color: "#15803d",
     bg: "#dcfce7",
-    headline: "Congratulations — you are officially enrolled!",
+    headline: "You're officially enrolled!",
     message:
-      "Welcome to Tradify International Institute! Your seat is confirmed. Our team will share your schedule, orientation guidance, and class details shortly.",
+      "Welcome to Tradify International! Your seat is confirmed — we'll share your class schedule and orientation details shortly.",
   },
   closed: {
     label: "Closed",
     color: "#475569",
     bg: "#f1f5f9",
-    headline: "Your course inquiry is now closed",
+    headline: "Your course inquiry is closed",
     message:
-      "This enrollment inquiry has been marked as closed. Whenever you're ready to join an upcoming batch, reach out anytime — we would love to welcome you.",
+      "This inquiry has been closed. Whenever you're ready to join an upcoming batch, reach out anytime.",
   },
 };
 
-/* ---------- 1. PROJECT INQUIRY: SUBMISSION (ADMIN + CLIENT) ---------- */
+/* ---------- 1. PROJECT INQUIRY: ADMIN (DARK) + CLIENT (GRADIENT) ---------- */
 
 export async function sendProjectInquiryEmails(inquiry: {
   id: number;
@@ -427,7 +478,7 @@ export async function sendProjectInquiryEmails(inquiry: {
   timeline?: string | null;
   message: string;
 }): Promise<{ admin: EmailSendResult; client: EmailSendResult }> {
-  const ref = formatRef("PRJ", inquiry.id);
+  const code = formatCode("P", inquiry.id);
 
   if (!isTransportReady()) {
     const skipped: EmailSendResult = { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
@@ -435,15 +486,15 @@ export async function sendProjectInquiryEmails(inquiry: {
   }
 
   const clientWaHref = `https://wa.me/${cleanPhoneForWa(inquiry.phone)}?text=${encodeURIComponent(
-    `Hello ${inquiry.fullName},\n\nThank you for contacting Tradify International regarding *${inquiry.service}* (${ref}). Our team would love to discuss your project.\n\nBest regards,\nTradify International`
+    `Hello ${inquiry.fullName},\n\nThank you for reaching out regarding *${inquiry.service}* (${code}). Let's discuss your project!\n\nBest regards,\nTradify International`
   )}`;
   const officeWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Tradify International Team,\n\nI am following up on my project inquiry ${ref} for *${inquiry.service}*.\n\nName: ${inquiry.fullName}`
+    `Hello Tradify International Team,\n\nI submitted project request ${code} for *${inquiry.service}*.\n\nName: ${inquiry.fullName}`
   )}`;
 
-  const summaryTable = `
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0;border-top:1px solid #f0ecf8;">
-      ${detailRow("Reference", ref)}
+  const detailsHtml = `
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:12px 0;border-top:1px solid #f0ecf8;">
+      ${detailRow("Project ID", code)}
       ${detailRow("Client", inquiry.fullName)}
       ${detailRow("Email", inquiry.email)}
       ${detailRow("Phone / WA", inquiry.phone)}
@@ -452,39 +503,37 @@ export async function sendProjectInquiryEmails(inquiry: {
       ${detailRow("Budget", inquiry.budget)}
       ${detailRow("Timeline", inquiry.timeline)}
     </table>
-    <p style="margin:14px 0 6px;font-size:11px;font-weight:700;color:#6d677a;text-transform:uppercase;letter-spacing:0.08em;">Project Brief</p>
-    <div style="white-space:pre-wrap;background:#faf9fc;border:1px solid #ece6f8;border-radius:12px;padding:14px 16px;font-size:14px;color:#1f1a2b;">${escapeHtml(inquiry.message)}</div>
+    <p style="margin:14px 0 6px;font-size:11px;font-weight:700;color:#6d677a;text-transform:uppercase;letter-spacing:0.08em;">Message</p>
+    <div style="white-space:pre-wrap;background:#f8f9fc;border:1px solid #e6e8f0;border-radius:10px;padding:12px 14px;font-size:14px;color:#1f1a2b;">${escapeHtml(inquiry.message)}</div>
   `;
 
-  const adminHtml = renderEmailShell({
-    badge: "Agency Desk · New Lead",
-    title: `New Project Inquiry — ${inquiry.service}`,
-    subtitle: `${inquiry.fullName} just submitted a brief. It is already saved in your Admin Panel.`,
-    refCode: ref,
+  const adminHtml = renderAdminShell({
+    badge: "New Lead",
+    title: `${inquiry.fullName} — ${inquiry.service}`,
+    subtitle: "Saved to your Admin Panel and ready for follow-up.",
+    code,
     bodyHtml: `
-      <p style="margin:0 0 8px;">${statusPill("New", "#1d4ed8", "#dbeafe")}</p>
-      ${summaryTable}
-      <div style="margin-top:22px;">
+      ${detailsHtml}
+      <div style="margin-top:20px;">
         ${buttonHtml("Reply on WhatsApp", clientWaHref, "whatsapp")}
-        ${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "primary")}
+        ${buttonHtml("View in Admin Panel", getAdminPanelUrl(), "dark")}
       </div>
     `,
   });
 
-  const clientHtml = renderEmailShell({
-    badge: "Project Confirmation",
-    title: "We've received your project brief",
-    subtitle: `Hi ${inquiry.fullName}, thank you for connecting with Tradify International.`,
-    refCode: ref,
+  const clientHtml = renderUserShell({
+    badge: "Project Received",
+    title: "Thanks for reaching out!",
+    subtitle: `Hi ${inquiry.fullName}, we have your request for ${inquiry.service}.`,
+    code,
     bodyHtml: `
-      <p style="margin:0 0 12px;">Your inquiry for <strong>${escapeHtml(inquiry.service)}</strong> has been logged with our team. Here is your live request progress:</p>
+      <p style="margin:0 0 10px;">Your project request <strong>${escapeHtml(code)}</strong> is now with our team. Here's where things stand:</p>
       ${renderTracker(PROJECT_STEPS, "new", "#1649b8")}
-      ${summaryTable}
-      <p style="margin:18px 0 8px;font-size:13px;font-weight:700;color:#111114;">What happens next?</p>
-      <p style="margin:0 0 18px;font-size:13.5px;color:#524e5e;">A specialist will review your goals and get back to you within 24 business hours. You will also receive automatic email updates every time your project status changes.</p>
+      ${detailsHtml}
+      <p style="margin:18px 0 16px;font-size:13.5px;color:#524e5e;">We'll review your brief and follow up within 24 business hours. You'll also get an automatic email here every time your status moves forward.</p>
       <div>
-        ${buttonHtml("Continue on WhatsApp", officeWaHref, "whatsapp")}
-        ${buttonHtml("Explore Services", `${SITE_URL}/services`, "outline")}
+        ${buttonHtml("Chat on WhatsApp", officeWaHref, "whatsapp")}
+        ${buttonHtml("Visit Website", SITE_URL, "outline")}
       </div>
     `,
   });
@@ -494,17 +543,17 @@ export async function sendProjectInquiryEmails(inquiry: {
     adminTo
       ? sendEmail({
           to: adminTo,
-          subject: `[${ref}] New Project Inquiry: ${inquiry.service} — ${inquiry.fullName}`,
+          subject: `[${code}] New Lead: ${inquiry.service} — ${inquiry.fullName}`,
           html: adminHtml,
-          text: `New Project Inquiry ${ref}\nClient: ${inquiry.fullName}\nEmail: ${inquiry.email}\nPhone: ${inquiry.phone}\nService: ${inquiry.service}\nBudget: ${inquiry.budget ?? "N/A"}\n\n${inquiry.message}`,
+          text: `New Lead (${code})\nClient: ${inquiry.fullName}\nEmail: ${inquiry.email}\nPhone: ${inquiry.phone}\nService: ${inquiry.service}\nBudget: ${inquiry.budget ?? "N/A"}\n\n${inquiry.message}`,
           replyTo: inquiry.email,
         })
       : Promise.resolve<EmailSendResult>({ sent: false, reason: "ADMIN_EMAIL_MISSING" }),
     sendEmail({
       to: inquiry.email,
-      subject: `We received your project brief (${ref}) — Tradify International`,
+      subject: `We got your project request (${code}) — Tradify International`,
       html: clientHtml,
-      text: `Hello ${inquiry.fullName},\n\nThank you for contacting Tradify International. We have received your project inquiry (${ref}) for ${inquiry.service}.\n\nOur team will review your brief and follow up shortly. You will receive automatic email updates as your status progresses.\n\nBest regards,\nTradify International`,
+      text: `Hi ${inquiry.fullName},\n\nThanks for contacting Tradify International! Your project request (${code}) for ${inquiry.service} has been received.\n\nWe'll follow up within 24 business hours and keep you updated by email whenever your status changes.\n\nTradify International`,
       replyTo: adminTo || undefined,
     }),
   ]);
@@ -512,7 +561,7 @@ export async function sendProjectInquiryEmails(inquiry: {
   return { admin, client };
 }
 
-/* ---------- 2. COURSE ENROLLMENT: SUBMISSION (ADMIN + STUDENT) ---------- */
+/* ---------- 2. COURSE INQUIRY: ADMIN (DARK) + STUDENT (GRADIENT) ---------- */
 
 export async function sendCourseEnrollmentEmails(enrollment: {
   id: number;
@@ -523,7 +572,7 @@ export async function sendCourseEnrollmentEmails(enrollment: {
   mode: string;
   background?: string | null;
 }): Promise<{ admin: EmailSendResult; student: EmailSendResult }> {
-  const ref = formatRef("CRS", enrollment.id);
+  const code = formatCode("C", enrollment.id);
 
   if (!isTransportReady()) {
     const skipped: EmailSendResult = { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
@@ -531,15 +580,15 @@ export async function sendCourseEnrollmentEmails(enrollment: {
   }
 
   const studentWaHref = `https://wa.me/${cleanPhoneForWa(enrollment.phone)}?text=${encodeURIComponent(
-    `Hello ${enrollment.fullName},\n\nThank you for inquiring about *${enrollment.courseTitle}* (${ref}) at Tradify International Institute. Our admissions team is here to assist you.\n\nBest regards,\nTradify International`
+    `Hello ${enrollment.fullName},\n\nThank you for your interest in *${enrollment.courseTitle}* (${code}). Let's help you get started!\n\nBest regards,\nTradify International`
   )}`;
   const officeWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Tradify Institute Team,\n\nI am following up on my course inquiry ${ref} for *${enrollment.courseTitle}* (${enrollment.mode}).\n\nName: ${enrollment.fullName}`
+    `Hello Tradify International Team,\n\nI submitted course inquiry ${code} for *${enrollment.courseTitle}* (${enrollment.mode}).\n\nName: ${enrollment.fullName}`
   )}`;
 
-  const summaryTable = `
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0;border-top:1px solid #f0ecf8;">
-      ${detailRow("Reference", ref)}
+  const detailsHtml = `
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:12px 0;border-top:1px solid #f0ecf8;">
+      ${detailRow("Course ID", code)}
       ${detailRow("Student", enrollment.fullName)}
       ${detailRow("Email", enrollment.email)}
       ${detailRow("Phone / WA", enrollment.phone)}
@@ -548,38 +597,36 @@ export async function sendCourseEnrollmentEmails(enrollment: {
     </table>
     ${
       enrollment.background
-        ? `<p style="margin:14px 0 6px;font-size:11px;font-weight:700;color:#6d677a;text-transform:uppercase;letter-spacing:0.08em;">Background / Notes</p>
-           <div style="white-space:pre-wrap;background:#faf9fc;border:1px solid #ece6f8;border-radius:12px;padding:14px 16px;font-size:14px;color:#1f1a2b;">${escapeHtml(enrollment.background)}</div>`
+        ? `<p style="margin:14px 0 6px;font-size:11px;font-weight:700;color:#6d677a;text-transform:uppercase;letter-spacing:0.08em;">Notes</p>
+           <div style="white-space:pre-wrap;background:#f8f9fc;border:1px solid #e6e8f0;border-radius:10px;padding:12px 14px;font-size:14px;color:#1f1a2b;">${escapeHtml(enrollment.background)}</div>`
         : ""
     }
   `;
 
-  const adminHtml = renderEmailShell({
-    badge: "Institute Desk · New Query",
-    title: `New Course Inquiry — ${enrollment.courseTitle}`,
-    subtitle: `${enrollment.fullName} requested admissions info (${enrollment.mode}). Saved in Admin Panel.`,
-    refCode: ref,
+  const adminHtml = renderAdminShell({
+    badge: "New Course Query",
+    title: `${enrollment.fullName} — ${enrollment.courseTitle}`,
+    subtitle: `${enrollment.mode} · Saved to your Admin Panel.`,
+    code,
     bodyHtml: `
-      <p style="margin:0 0 8px;">${statusPill("New", "#1d4ed8", "#dbeafe")}</p>
-      ${summaryTable}
-      <div style="margin-top:22px;">
-        ${buttonHtml("Message on WhatsApp", studentWaHref, "whatsapp")}
-        ${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "primary")}
+      ${detailsHtml}
+      <div style="margin-top:20px;">
+        ${buttonHtml("Message Student on WhatsApp", studentWaHref, "whatsapp")}
+        ${buttonHtml("View in Admin Panel", getAdminPanelUrl(), "dark")}
       </div>
     `,
   });
 
-  const studentHtml = renderEmailShell({
-    badge: "Admissions Confirmation",
-    title: "Your course inquiry is confirmed",
-    subtitle: `Hi ${enrollment.fullName}, welcome to Tradify International Institute.`,
-    refCode: ref,
+  const studentHtml = renderUserShell({
+    badge: "Course Inquiry",
+    title: "We've got your enrollment request!",
+    subtitle: `Hi ${enrollment.fullName}, excited to have you interested in ${enrollment.courseTitle}.`,
+    code,
     bodyHtml: `
-      <p style="margin:0 0 12px;">We have received your request for <strong>${escapeHtml(enrollment.courseTitle)}</strong> (${escapeHtml(enrollment.mode)}). Track your enrollment progress below:</p>
+      <p style="margin:0 0 10px;">Your inquiry <strong>${escapeHtml(code)}</strong> has been received. Track your progress below:</p>
       ${renderTracker(COURSE_STEPS, "new", "#1649b8")}
-      ${summaryTable}
-      <p style="margin:18px 0 8px;font-size:13px;font-weight:700;color:#111114;">What happens next?</p>
-      <p style="margin:0 0 18px;font-size:13.5px;color:#524e5e;">Our admissions advisor will share the syllabus overview, fee details, and upcoming batch schedule. Every time your enrollment status updates, we'll notify you right here by email.</p>
+      ${detailsHtml}
+      <p style="margin:18px 0 16px;font-size:13.5px;color:#524e5e;">Our team will share the upcoming batch schedule, syllabus, and fee details shortly. You'll also get email updates here as your enrollment status changes.</p>
       <div>
         ${buttonHtml("Chat on WhatsApp", officeWaHref, "whatsapp")}
         ${buttonHtml("View All Courses", `${SITE_URL}/courses`, "outline")}
@@ -592,17 +639,17 @@ export async function sendCourseEnrollmentEmails(enrollment: {
     adminTo
       ? sendEmail({
           to: adminTo,
-          subject: `[${ref}] New Course Inquiry: ${enrollment.courseTitle} — ${enrollment.fullName}`,
+          subject: `[${code}] New Course Query: ${enrollment.courseTitle} — ${enrollment.fullName}`,
           html: adminHtml,
-          text: `New Course Inquiry ${ref}\nStudent: ${enrollment.fullName}\nEmail: ${enrollment.email}\nPhone: ${enrollment.phone}\nCourse: ${enrollment.courseTitle}\nMode: ${enrollment.mode}\n\n${enrollment.background ?? ""}`,
+          text: `New Course Query (${code})\nStudent: ${enrollment.fullName}\nEmail: ${enrollment.email}\nPhone: ${enrollment.phone}\nCourse: ${enrollment.courseTitle}\nMode: ${enrollment.mode}\n\n${enrollment.background ?? ""}`,
           replyTo: enrollment.email,
         })
       : Promise.resolve<EmailSendResult>({ sent: false, reason: "ADMIN_EMAIL_MISSING" }),
     sendEmail({
       to: enrollment.email,
-      subject: `Course Inquiry Received: ${enrollment.courseTitle} (${ref}) — Tradify International`,
+      subject: `Course Inquiry Received (${code}): ${enrollment.courseTitle} — Tradify International`,
       html: studentHtml,
-      text: `Hello ${enrollment.fullName},\n\nWe have received your inquiry (${ref}) for ${enrollment.courseTitle} (${enrollment.mode}) at Tradify International Institute.\n\nOur admissions team will follow up shortly with batch details, and you will receive automatic email updates as your status progresses.\n\nBest regards,\nTradify International`,
+      text: `Hi ${enrollment.fullName},\n\nWe received your inquiry (${code}) for ${enrollment.courseTitle} (${enrollment.mode}) at Tradify International.\n\nOur team will share batch details shortly and notify you here whenever your status changes.\n\nTradify International`,
       replyTo: adminTo || undefined,
     }),
   ]);
@@ -621,7 +668,7 @@ export async function sendProjectStatusUpdateEmails(input: {
   previousStatus: string;
   newStatus: string;
 }): Promise<{ client: EmailSendResult; admin: EmailSendResult }> {
-  const ref = formatRef("PRJ", input.id);
+  const code = formatCode("P", input.id);
   if (!isTransportReady()) {
     const skipped: EmailSendResult = { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
     return { client: skipped, admin: skipped };
@@ -638,36 +685,31 @@ export async function sendProjectStatusUpdateEmails(input: {
     label: input.newStatus,
     color: "#5b1fa0",
     bg: "#f3e8ff",
-    headline: "Your project status has been updated",
-    message: `Your inquiry status is now ${input.newStatus}.`,
+    headline: "Project status updated",
+    message: `Your project status is now ${input.newStatus}.`,
   };
 
   const officeWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Tradify International Team,\n\nI received the status update (${next.label}) for my project inquiry ${ref} — *${input.service}*.\n\nName: ${input.fullName}`
+    `Hello Tradify International Team,\n\nI saw the update (${next.label}) for my project ${code} — *${input.service}*.\n\nName: ${input.fullName}`
   )}`;
 
-  const transitionHtml = `<p style="margin:0 0 14px;">
+  const transitionHtml = `<p style="margin:0 0 12px;">
     ${statusPill(prev.label, prev.color, prev.bg)}
     <span style="display:inline-block;padding:0 8px;font-weight:800;color:#8b849b;">&rarr;</span>
     ${statusPill(next.label, next.color, next.bg)}
   </p>`;
 
-  const clientHtml = renderEmailShell({
-    badge: "Project Status Tracker",
+  const clientHtml = renderUserShell({
+    badge: "Project Update",
     title: next.headline,
-    subtitle: `Update for ${input.service} (${ref})`,
-    refCode: ref,
+    subtitle: `${input.service} (${code})`,
+    code,
     bodyHtml: `
-      <p style="margin:0 0 14px;">Hi <strong>${escapeHtml(input.fullName)}</strong>,</p>
+      <p style="margin:0 0 12px;">Hi <strong>${escapeHtml(input.fullName)}</strong>,</p>
       ${transitionHtml}
       ${renderTracker(PROJECT_STEPS, input.newStatus, next.color)}
-      <p style="margin:0 0 18px;font-size:14.5px;color:#332d40;">${escapeHtml(next.message)}</p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0;border-top:1px solid #f0ecf8;">
-        ${detailRow("Reference", ref)}
-        ${detailRow("Service", input.service)}
-        ${detailRow("Current Status", next.label)}
-      </table>
-      <div style="margin-top:20px;">
+      <p style="margin:0 0 18px;font-size:14px;color:#332d40;">${escapeHtml(next.message)}</p>
+      <div style="margin-top:18px;">
         ${buttonHtml("Message Us on WhatsApp", officeWaHref, "whatsapp")}
         ${buttonHtml("Visit Website", SITE_URL, "outline")}
       </div>
@@ -675,40 +717,39 @@ export async function sendProjectStatusUpdateEmails(input: {
   });
 
   const adminTo = getAdminEmail();
-  const adminHtml = renderEmailShell({
-    badge: "Admin Status Log · Project",
-    title: `Status Updated: ${next.label}`,
+  const adminHtml = renderAdminShell({
+    badge: "Status Updated",
+    title: `${code} moved to ${next.label}`,
     subtitle: `${input.fullName} · ${input.service}`,
-    refCode: ref,
+    code,
     bodyHtml: `
       ${transitionHtml}
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0;border-top:1px solid #f0ecf8;">
-        ${detailRow("Reference", ref)}
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:12px 0;border-top:1px solid #f0ecf8;">
+        ${detailRow("Project ID", code)}
         ${detailRow("Client", input.fullName)}
-        ${detailRow("Client Email", input.email)}
+        ${detailRow("Email", input.email)}
         ${detailRow("Phone / WA", input.phone)}
         ${detailRow("Service", input.service)}
-        ${detailRow("Change", `${prev.label} → ${next.label}`)}
       </table>
-      <p style="margin:12px 0 18px;font-size:13px;color:#5e596a;">A status tracker notification email has also been sent to <strong>${escapeHtml(input.email)}</strong>.</p>
-      <div>${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "primary")}</div>
+      <p style="margin:12px 0 18px;font-size:13px;color:#5e596a;">Client has also been emailed at <strong>${escapeHtml(input.email)}</strong>.</p>
+      <div>${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "dark")}</div>
     `,
   });
 
   const [client, admin] = await Promise.all([
     sendEmail({
       to: input.email,
-      subject: `Status Update (${ref}): ${next.label} — Tradify International`,
+      subject: `[${code}] Project Update: ${next.label} — Tradify International`,
       html: clientHtml,
-      text: `Hello ${input.fullName},\n\nYour project inquiry ${ref} (${input.service}) has been updated:\n${prev.label} → ${next.label}\n\n${next.message}\n\nBest regards,\nTradify International`,
+      text: `Hi ${input.fullName},\n\nYour project ${code} (${input.service}) status changed: ${prev.label} → ${next.label}.\n\n${next.message}\n\nTradify International`,
       replyTo: adminTo || undefined,
     }),
     adminTo
       ? sendEmail({
           to: adminTo,
-          subject: `[Admin Log] ${ref} Project Status: ${prev.label} → ${next.label}`,
+          subject: `[${code}] Status Updated: ${prev.label} → ${next.label}`,
           html: adminHtml,
-          text: `Project ${ref} (${input.fullName} - ${input.service}) status changed: ${prev.label} → ${next.label}. Client notified at ${input.email}.`,
+          text: `Project ${code} (${input.fullName} - ${input.service}) updated: ${prev.label} → ${next.label}. Client notified at ${input.email}.`,
         })
       : Promise.resolve<EmailSendResult>({ sent: false, reason: "ADMIN_EMAIL_MISSING" }),
   ]);
@@ -726,7 +767,7 @@ export async function sendCourseStatusUpdateEmails(input: {
   previousStatus: string;
   newStatus: string;
 }): Promise<{ student: EmailSendResult; admin: EmailSendResult }> {
-  const ref = formatRef("CRS", input.id);
+  const code = formatCode("C", input.id);
   if (!isTransportReady()) {
     const skipped: EmailSendResult = { sent: false, reason: "EMAIL_NOT_CONFIGURED" };
     return { student: skipped, admin: skipped };
@@ -743,79 +784,72 @@ export async function sendCourseStatusUpdateEmails(input: {
     label: input.newStatus,
     color: "#5b1fa0",
     bg: "#f3e8ff",
-    headline: "Your enrollment status has been updated",
-    message: `Your course inquiry status is now ${input.newStatus}.`,
+    headline: "Course status updated",
+    message: `Your enrollment status is now ${input.newStatus}.`,
   };
 
   const officeWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Tradify Institute Team,\n\nI received the status update (${next.label}) for my course inquiry ${ref} — *${input.courseTitle}*.\n\nName: ${input.fullName}`
+    `Hello Tradify International Team,\n\nI saw the update (${next.label}) for my course inquiry ${code} — *${input.courseTitle}*.\n\nName: ${input.fullName}`
   )}`;
 
-  const transitionHtml = `<p style="margin:0 0 14px;">
+  const transitionHtml = `<p style="margin:0 0 12px;">
     ${statusPill(prev.label, prev.color, prev.bg)}
     <span style="display:inline-block;padding:0 8px;font-weight:800;color:#8b849b;">&rarr;</span>
     ${statusPill(next.label, next.color, next.bg)}
   </p>`;
 
-  const studentHtml = renderEmailShell({
-    badge: "Enrollment Status Tracker",
+  const studentHtml = renderUserShell({
+    badge: "Course Update",
     title: next.headline,
-    subtitle: `Update for ${input.courseTitle} (${ref})`,
-    refCode: ref,
+    subtitle: `${input.courseTitle} (${code})`,
+    code,
     bodyHtml: `
-      <p style="margin:0 0 14px;">Hi <strong>${escapeHtml(input.fullName)}</strong>,</p>
+      <p style="margin:0 0 12px;">Hi <strong>${escapeHtml(input.fullName)}</strong>,</p>
       ${transitionHtml}
       ${renderTracker(COURSE_STEPS, input.newStatus, next.color)}
-      <p style="margin:0 0 18px;font-size:14.5px;color:#332d40;">${escapeHtml(next.message)}</p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0;border-top:1px solid #f0ecf8;">
-        ${detailRow("Reference", ref)}
-        ${detailRow("Course", input.courseTitle)}
-        ${detailRow("Mode", input.mode)}
-        ${detailRow("Current Status", next.label)}
-      </table>
-      <div style="margin-top:20px;">
-        ${buttonHtml("Message Admissions", officeWaHref, "whatsapp")}
-        ${buttonHtml("Explore Courses", `${SITE_URL}/courses`, "outline")}
+      <p style="margin:0 0 18px;font-size:14px;color:#332d40;">${escapeHtml(next.message)}</p>
+      <div style="margin-top:18px;">
+        ${buttonHtml("Message Us on WhatsApp", officeWaHref, "whatsapp")}
+        ${buttonHtml("Browse Courses", `${SITE_URL}/courses`, "outline")}
       </div>
     `,
   });
 
   const adminTo = getAdminEmail();
-  const adminHtml = renderEmailShell({
-    badge: "Admin Status Log · Course",
-    title: `Status Updated: ${next.label}`,
+  const adminHtml = renderAdminShell({
+    badge: "Status Updated",
+    title: `${code} moved to ${next.label}`,
     subtitle: `${input.fullName} · ${input.courseTitle}`,
-    refCode: ref,
+    code,
     bodyHtml: `
       ${transitionHtml}
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:14px 0;border-top:1px solid #f0ecf8;">
-        ${detailRow("Reference", ref)}
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:12px 0;border-top:1px solid #f0ecf8;">
+        ${detailRow("Course ID", code)}
         ${detailRow("Student", input.fullName)}
-        ${detailRow("Student Email", input.email)}
+        ${detailRow("Email", input.email)}
         ${detailRow("Phone / WA", input.phone)}
         ${detailRow("Course", input.courseTitle)}
         ${detailRow("Mode", input.mode)}
-        ${detailRow("Change", `${prev.label} → ${next.label}`)}
       </table>
-      <p style="margin:12px 0 18px;font-size:13px;color:#5e596a;">A status tracker notification email has also been sent to <strong>${escapeHtml(input.email)}</strong>.</p>
-      <div>${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "primary")}</div>
+      <p style="margin:12px 0 18px;font-size:13px;color:#5e596a;">Student has also been emailed at <strong>${escapeHtml(input.email)}</strong>.</p>
+      <div>${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "dark")}</div>
     `,
   });
 
   const [student, admin] = await Promise.all([
     sendEmail({
       to: input.email,
-      subject: `Course Update (${ref}): ${next.label} — Tradify International`,
+      subject: `[${code}] Course Update: ${next.label} — Tradify International`,
       html: studentHtml,
-      text: `Hello ${input.fullName},\n\nYour course inquiry ${ref} (${input.courseTitle} · ${input.mode}) has been updated:\n${prev.label} → ${next.label}\n\n${next.message}\n\nBest regards,\nTradify International`,
+      text: `Hi ${input.fullName},\n\nYour course inquiry ${code} (${input.courseTitle} · ${input.mode}) status changed: ${prev.label} → ${next.label}.\n\n${next.message}\n\nTradify International`,
       replyTo: adminTo || undefined,
     }),
     adminTo
       ? sendEmail({
           to: adminTo,
-          subject: `[Admin Log] ${ref} Course Status: ${prev.label} → ${next.label}`,
+          subject: `[${code}] Status Updated: ${prev.label} → ${next.label}`,
           html: adminHtml,
-          text: `Course ${ref} (${input.fullName} - ${input.courseTitle}) status changed: ${prev.label} → ${next.label}. Student notified at ${input.email}.`,
+          text: `Course ${code} (${input.fullName} - ${input.courseTitle}) updated: ${prev.label} → ${next.label}. Student notified at ${input.email}.`,
         })
       : Promise.resolve<EmailSendResult>({ sent: false, reason: "ADMIN_EMAIL_MISSING" }),
   ]);
@@ -823,7 +857,7 @@ export async function sendCourseStatusUpdateEmails(input: {
   return { student, admin };
 }
 
-/* ---------- 4. NEWSLETTER SUBSCRIBER (WELCOME + ADMIN ALERT) ---------- */
+/* ---------- 4. NEWSLETTER SUBSCRIBER: ADMIN (DARK) + SUBSCRIBER (GRADIENT) ---------- */
 
 export async function sendSubscriberEmails(
   subscriberEmail: string,
@@ -836,35 +870,29 @@ export async function sendSubscriberEmails(
 
   const adminTo = getAdminEmail();
 
-  const welcomeHtml = renderEmailShell({
-    badge: "Welcome aboard",
-    title: "You're subscribed to Tradify International",
-    subtitle: "Practical insights, new course batches & agency highlights — zero spam.",
+  const welcomeHtml = renderUserShell({
+    badge: "Welcome",
+    title: "You're subscribed!",
+    subtitle: "Thanks for joining Tradify International updates.",
     bodyHtml: `
-      <p style="margin:0 0 14px;">Thank you for subscribing! You are now connected with <strong>Tradify International</strong> across our digital agency, practical training institute, and global trade desk.</p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:16px 0;background:#faf8ff;border:1px solid #e6def7;border-radius:14px;padding:14px 16px;">
-        <tr><td style="padding:5px 0;font-size:13.5px;color:#2e283b;"><strong style="color:#5b1fa0;">&#8226;</strong>&nbsp; Announcements for new branding, web &amp; marketing solutions</td></tr>
-        <tr><td style="padding:5px 0;font-size:13.5px;color:#2e283b;"><strong style="color:#5b1fa0;">&#8226;</strong>&nbsp; Early alerts for upcoming institute batches &amp; workshops</td></tr>
-        <tr><td style="padding:5px 0;font-size:13.5px;color:#2e283b;"><strong style="color:#5b1fa0;">&#8226;</strong>&nbsp; Curated updates from our digital &amp; trading teams</td></tr>
-      </table>
-      <div style="margin-top:20px;">
+      <p style="margin:0 0 14px;">We'll send occasional notes when new digital solutions, workshops, or training batches open — never spam.</p>
+      <div style="margin-top:18px;">
         ${buttonHtml("Explore Services", `${SITE_URL}/services`, "primary")}
         ${buttonHtml("Browse Courses", `${SITE_URL}/courses`, "outline")}
       </div>
     `,
   });
 
-  const adminHtml = renderEmailShell({
-    badge: "Newsletter · New Subscriber",
-    title: "New Newsletter Subscriber",
-    subtitle: "Someone just subscribed from the website.",
+  const adminHtml = renderAdminShell({
+    badge: "New Subscriber",
+    title: subscriberEmail,
+    subtitle: `Subscribed via ${source}.`,
     bodyHtml: `
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:8px 0 16px;border-top:1px solid #f0ecf8;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:8px 0 18px;border-top:1px solid #f0ecf8;">
         ${detailRow("Email", subscriberEmail)}
-        ${detailRow("Source", source)}
-        ${detailRow("Subscribed", formatDate())}
+        ${detailRow("Page", source)}
       </table>
-      <div>${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "primary")}</div>
+      <div>${buttonHtml("Open Admin Panel", getAdminPanelUrl(), "dark")}</div>
     `,
   });
 
@@ -873,7 +901,7 @@ export async function sendSubscriberEmails(
       to: subscriberEmail,
       subject: "Welcome to Tradify International",
       html: welcomeHtml,
-      text: "Thank you for subscribing to Tradify International! You will receive occasional updates on digital solutions, upcoming course batches, and workshops — zero spam.\n\nVisit: https://tradifyinternationalagency.com",
+      text: "Thanks for subscribing to Tradify International! We'll share occasional updates on digital solutions, workshops, and upcoming course batches.\n\nTradify International",
       replyTo: adminTo || undefined,
     }),
     adminTo
@@ -881,7 +909,7 @@ export async function sendSubscriberEmails(
           to: adminTo,
           subject: `New Subscriber: ${subscriberEmail}`,
           html: adminHtml,
-          text: `New newsletter subscriber: ${subscriberEmail} (source: ${source})`,
+          text: `New subscriber: ${subscriberEmail} (via ${source})`,
         })
       : Promise.resolve<EmailSendResult>({ sent: false, reason: "ADMIN_EMAIL_MISSING" }),
   ]);
