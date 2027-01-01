@@ -21,8 +21,8 @@ const FOOTER_HEADLINE_ITEMS = [
 export function Footer() {
   return (
     <footer className="relative bg-white pt-24 sm:pt-28 md:pt-24">
-      {/* True Compact Black Footer + Tight Overlapping Client Inquiry Card */}
-      <div className="relative bg-[#0b0b0e] text-white">
+      {/* Dark Purple Footer matching Testimonials + Tight Overlapping Client Inquiry Card */}
+      <div className="relative bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] text-white">
         <div className="mx-auto max-w-[960px] -translate-y-1/2 px-4 sm:px-6">
           <div
             className="relative overflow-hidden rounded-2xl px-6 py-8 text-center shadow-[0_20px_50px_rgba(0,0,0,0.3)] sm:px-10 sm:py-9"
@@ -48,7 +48,7 @@ export function Footer() {
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                 <Link
                   href="/services#project-inquiry-form"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#0b0b0e] transition hover:bg-[#f2f2f5]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#140e28] transition hover:bg-[#f2f2f5]"
                 >
                   <span>Fill Project Form</span>
                   <ArrowRight
@@ -106,7 +106,7 @@ export function Footer() {
                   return (
                     <span
                       key={`${dup}-ld-${idx}`}
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/18 bg-[#151722] p-1 shadow-[0_0_20px_rgba(91,31,160,0.22)] sm:h-12 sm:w-12"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/18 bg-[#1c1438] p-1 shadow-[0_0_20px_rgba(124,58,237,0.3)] sm:h-12 sm:w-12"
                     >
                       <BrandMark
                         size={36}

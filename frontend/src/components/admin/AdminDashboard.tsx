@@ -516,7 +516,7 @@ export function AdminDashboard() {
   // Initial session loading screen
   if (!authChecked) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0d1020] text-sm text-white/60">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] text-sm text-white/60">
         Loading...
       </div>
     );
@@ -525,14 +525,14 @@ export function AdminDashboard() {
   // Clean Centered Login Screen (logo + "Tradify Admin Panel" only, empty email, no footer links)
   if (!adminEmail) {
     return (
-      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0d1020] px-4 py-12 text-white">
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] px-4 py-12 text-white">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-28 h-80 w-80 rounded-full bg-[#1649b8]/22 blur-[120px]"
+          className="pointer-events-none absolute -top-28 -left-28 h-80 w-80 rounded-full bg-[#6d28d9]/25 blur-[120px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -bottom-28 h-80 w-80 rounded-full bg-[#c9157f]/18 blur-[120px]"
+          className="pointer-events-none absolute -right-28 -bottom-28 h-80 w-80 rounded-full bg-[#9333ea]/20 blur-[120px]"
         />
 
         <div className="relative z-10 w-full max-w-[400px] rounded-2xl border border-white/12 bg-white/[0.04] p-7 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-9">
@@ -897,7 +897,7 @@ export function AdminDashboard() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#0d1020] text-white">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#140e28] via-[#1c1438] to-[#27164d] text-white">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
         <div className="flex items-center gap-3">
           <BrandMark size={36} className="ring-white/20" />

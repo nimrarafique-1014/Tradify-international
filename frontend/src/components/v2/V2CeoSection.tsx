@@ -10,16 +10,16 @@ export function V2CeoSection() {
     <section
       id="ceo"
       aria-labelledby="v2-ceo-heading"
-      className="v2-dark-band relative z-10 overflow-hidden bg-[#0d1020] px-4 py-20 text-white sm:px-6 sm:py-24 lg:px-8"
+      className="v2-dark-band relative z-10 overflow-hidden bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] px-4 py-20 text-white sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Subtle quiet corner brand tint */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#1649b8]/14 blur-[110px]"
+        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#6d28d9]/20 blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#c9157f]/12 blur-[110px]"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#9333ea]/18 blur-[110px]"
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1140px] items-center gap-10 lg:grid-cols-12 lg:gap-14">

@@ -76,7 +76,7 @@ export function CoursesCatalog({ variant = "v1" }: { variant?: "v1" | "v2" }) {
                 <div className={cn(isV2 && "v2-card-ring")}>
                   <div
                     className={cn(
-                      "relative aspect-[3/2] w-full overflow-hidden bg-[#0c0f1f]",
+                      "relative aspect-[3/2] w-full overflow-hidden bg-[#140e28]",
                       !isV2 && "rounded-xl border border-black/[0.06]"
                     )}
                   >

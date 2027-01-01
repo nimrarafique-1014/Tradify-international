@@ -349,14 +349,14 @@ export function ContactHub() {
 
           {/* 3. Dark Subscribe Box — Dedicated class so Courses page stays untouched */}
           <div className="ct-anim contact-sub-ring">
-            <div className="relative overflow-hidden bg-[#0d1020] p-6 text-white sm:p-10">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] p-6 text-white sm:p-10">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -left-20 h-60 w-60 rounded-full bg-[#1649b8]/22 blur-[90px]"
+                className="pointer-events-none absolute -top-20 -left-20 h-60 w-60 rounded-full bg-[#6d28d9]/25 blur-[90px]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -bottom-20 h-60 w-60 rounded-full bg-[#c9157f]/18 blur-[90px]"
+                className="pointer-events-none absolute -right-20 -bottom-20 h-60 w-60 rounded-full bg-[#9333ea]/22 blur-[90px]"
               />
               <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-6">
