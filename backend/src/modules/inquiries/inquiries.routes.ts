@@ -2,11 +2,15 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   createInquiryRecord,
   deleteInquiryRecord,
+  getInquiryById,
   listInquiryRecords,
   updateInquiryRecord,
 } from "../../db/store.js";
 import { requireAdmin } from "../../middleware/auth.js";
-import { sendProjectInquiryNotification } from "../../lib/mailer.js";
+import {
+  sendProjectInquiryEmails,
+  sendProjectStatusUpdateEmails,
+} from "../../lib/mailer.js";
 import {
   createInquirySchema,
   idParamSchema,
@@ -51,15 +55,25 @@ export async function inquiriesRoutes(app: FastifyInstance) {
       }
 
       try {
+        // 1. Persist in Admin Panel / DB first
         const created = await createInquiryRecord(parsed.data);
-        void sendProjectInquiryNotification(parsed.data).then((result) => {
-          if (!result.sent && result.reason !== "EMAIL_NOT_CONFIGURED") {
-            request.log.warn({ reason: result.reason }, "Project inquiry email not sent");
-          }
+
+        // 2. Dispatch admin + client confirmation emails BEFORE returning (so WhatsApp opens after)
+        const mailResults = await sendProjectInquiryEmails({
+          id: created.id,
+          ...parsed.data,
         });
+        if (!mailResults.admin.sent && mailResults.admin.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.admin.reason }, "Project admin email not sent");
+        }
+        if (!mailResults.client.sent && mailResults.client.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.client.reason }, "Project client email not sent");
+        }
+
         return reply.status(201).send({
           success: true,
           inquiry: created,
+          emailSent: mailResults.admin.sent || mailResults.client.sent,
         });
       } catch (err) {
         request.log.error(err, "Failed to persist inquiry");
@@ -83,11 +97,37 @@ export async function inquiriesRoutes(app: FastifyInstance) {
     }
 
     try {
+      const previous = await getInquiryById(params.data.id);
+      if (!previous) {
+        return reply.status(404).send({ error: "Inquiry not found." });
+      }
+
       const updated = await updateInquiryRecord(params.data.id, body.data);
       if (!updated) {
         return reply.status(404).send({ error: "Inquiry not found." });
       }
-      return reply.status(200).send({ inquiry: updated });
+
+      let statusEmailSent = false;
+      if (body.data.status && body.data.status !== previous.status) {
+        const mailResults = await sendProjectStatusUpdateEmails({
+          id: updated.id,
+          fullName: updated.fullName,
+          email: updated.email,
+          phone: updated.phone,
+          service: updated.service,
+          previousStatus: previous.status,
+          newStatus: updated.status,
+        });
+        statusEmailSent = mailResults.client.sent || mailResults.admin.sent;
+        if (!mailResults.client.sent && mailResults.client.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.client.reason }, "Project status client email not sent");
+        }
+        if (!mailResults.admin.sent && mailResults.admin.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.admin.reason }, "Project status admin email not sent");
+        }
+      }
+
+      return reply.status(200).send({ inquiry: updated, statusEmailSent });
     } catch (err) {
       request.log.error(err, "Failed to update inquiry");
       return reply.status(500).send({ error: "Failed to update inquiry." });

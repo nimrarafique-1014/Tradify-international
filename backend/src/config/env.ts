@@ -75,13 +75,21 @@ const isPlaceholder = (value: string, marker: string) =>
 
 const normalizeOrigin = (origin: string) => origin.trim().replace(/\/+$/, "");
 
+const OFFICIAL_PRODUCTION_ORIGINS = [
+  "https://tradifyinternationalagency.com",
+  "https://www.tradifyinternationalagency.com",
+];
+
 export const env = {
   ...raw,
   isProduction: raw.NODE_ENV === "production",
   isVercel,
-  allowedOrigins: raw.FRONTEND_ORIGIN.split(",")
-    .map(normalizeOrigin)
-    .filter(Boolean),
+  allowedOrigins: Array.from(
+    new Set([
+      ...raw.FRONTEND_ORIGIN.split(",").map(normalizeOrigin).filter(Boolean),
+      ...OFFICIAL_PRODUCTION_ORIGINS,
+    ])
+  ),
   isDatabaseConfigured:
     Boolean(raw.DATABASE_URL) &&
     !raw.DATABASE_URL.includes("USER:PASSWORD@HOST"),

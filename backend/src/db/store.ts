@@ -257,6 +257,21 @@ export async function listInquiryRecords(opts: {
   return { inquiries: rows, counts };
 }
 
+export async function getInquiryById(
+  id: number
+): Promise<Inquiry | LocalInquiry | null> {
+  if (isUsingLocalStore()) {
+    const store = getLocalCache();
+    return store.inquiries.find((r) => r.id === id) ?? null;
+  }
+
+  await ensureDatabaseSchema();
+  const [row] = await withDbRetry(() =>
+    db.select().from(inquiries).where(eq(inquiries.id, id)).limit(1)
+  );
+  return row ?? null;
+}
+
 export async function updateInquiryRecord(
   id: number,
   patch: { status?: string; notes?: string | null }
@@ -437,6 +452,21 @@ export async function listEnrollmentRecords(opts: {
   counts.total = total;
 
   return { enrollments: rows, counts };
+}
+
+export async function getEnrollmentById(
+  id: number
+): Promise<CourseEnrollment | LocalEnrollment | null> {
+  if (isUsingLocalStore()) {
+    const store = getLocalCache();
+    return store.enrollments.find((r) => r.id === id) ?? null;
+  }
+
+  await ensureDatabaseSchema();
+  const [row] = await withDbRetry(() =>
+    db.select().from(courseEnrollments).where(eq(courseEnrollments.id, id)).limit(1)
+  );
+  return row ?? null;
 }
 
 export async function updateEnrollmentRecord(

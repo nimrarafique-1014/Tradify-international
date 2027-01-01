@@ -4,7 +4,7 @@ import { env } from "../../config/env.js";
 import { db, ensureDatabaseSchema, withDbRetry } from "../../db/index.js";
 import { subscribers } from "../../db/schema.js";
 import { isUsingLocalStore } from "../../db/store.js";
-import { sendSubscriberWelcomeEmail } from "../../lib/mailer.js";
+import { sendSubscriberEmails } from "../../lib/mailer.js";
 
 const subscribeSchema = z.object({
   email: z.string().trim().toLowerCase().email("Please enter a valid email address.").max(180),
@@ -48,17 +48,25 @@ export async function subscribersRoutes(app: FastifyInstance) {
         );
 
         const alreadySubscribed = inserted.length === 0;
+        let emailSent = false;
         if (!alreadySubscribed) {
-          void sendSubscriberWelcomeEmail(parsed.data.email).then((result) => {
-            if (!result.sent && result.reason !== "EMAIL_NOT_CONFIGURED") {
-              request.log.warn({ reason: result.reason }, "Subscriber welcome email not sent");
-            }
-          });
+          const mailResults = await sendSubscriberEmails(
+            parsed.data.email,
+            parsed.data.source || "contact"
+          );
+          emailSent = mailResults.subscriber.sent || mailResults.admin.sent;
+          if (!mailResults.subscriber.sent && mailResults.subscriber.reason !== "EMAIL_NOT_CONFIGURED") {
+            request.log.warn({ reason: mailResults.subscriber.reason }, "Subscriber welcome email not sent");
+          }
+          if (!mailResults.admin.sent && mailResults.admin.reason !== "EMAIL_NOT_CONFIGURED") {
+            request.log.warn({ reason: mailResults.admin.reason }, "Subscriber admin email not sent");
+          }
         }
 
         return reply.status(201).send({
           success: true,
           alreadySubscribed,
+          emailSent,
         });
       } catch (err) {
         request.log.error(err, "Failed to persist subscriber");

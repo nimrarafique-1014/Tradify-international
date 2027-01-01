@@ -29,7 +29,7 @@ export async function buildApp() {
       if (!origin) return cb(null, true);
       const clean = origin.trim().replace(/\/+$/, "");
       if (env.allowedOrigins.includes(clean)) return cb(null, true);
-      return cb(new Error("Origin not allowed by CORS"), false);
+      return cb(null, false);
     },
     credentials: true,
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],

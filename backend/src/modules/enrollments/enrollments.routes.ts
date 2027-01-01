@@ -4,11 +4,15 @@ import { ENROLLMENT_STATUSES } from "../../db/schema.js";
 import {
   createEnrollmentRecord,
   deleteEnrollmentRecord,
+  getEnrollmentById,
   listEnrollmentRecords,
   updateEnrollmentRecord,
 } from "../../db/store.js";
 import { requireAdmin } from "../../middleware/auth.js";
-import { sendCourseEnrollmentNotification } from "../../lib/mailer.js";
+import {
+  sendCourseEnrollmentEmails,
+  sendCourseStatusUpdateEmails,
+} from "../../lib/mailer.js";
 
 const createEnrollmentSchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required").max(120),
@@ -71,13 +75,26 @@ export async function enrollmentsRoutes(app: FastifyInstance) {
       }
 
       try {
+        // 1. Persist in Admin Panel / DB first
         const created = await createEnrollmentRecord(parsed.data);
-        void sendCourseEnrollmentNotification(parsed.data).then((result) => {
-          if (!result.sent && result.reason !== "EMAIL_NOT_CONFIGURED") {
-            request.log.warn({ reason: result.reason }, "Course inquiry email not sent");
-          }
+
+        // 2. Dispatch admin + student confirmation emails BEFORE returning (so WhatsApp opens after)
+        const mailResults = await sendCourseEnrollmentEmails({
+          id: created.id,
+          ...parsed.data,
         });
-        return reply.status(201).send({ success: true, enrollment: created });
+        if (!mailResults.admin.sent && mailResults.admin.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.admin.reason }, "Course admin email not sent");
+        }
+        if (!mailResults.student.sent && mailResults.student.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.student.reason }, "Course student email not sent");
+        }
+
+        return reply.status(201).send({
+          success: true,
+          enrollment: created,
+          emailSent: mailResults.admin.sent || mailResults.student.sent,
+        });
       } catch (err) {
         request.log.error(err, "Failed to persist course enrollment");
         return reply.status(503).send({
@@ -100,11 +117,38 @@ export async function enrollmentsRoutes(app: FastifyInstance) {
     }
 
     try {
+      const previous = await getEnrollmentById(params.data.id);
+      if (!previous) {
+        return reply.status(404).send({ error: "Course query not found." });
+      }
+
       const updated = await updateEnrollmentRecord(params.data.id, body.data);
       if (!updated) {
         return reply.status(404).send({ error: "Course query not found." });
       }
-      return reply.status(200).send({ enrollment: updated });
+
+      let statusEmailSent = false;
+      if (body.data.status && body.data.status !== previous.status) {
+        const mailResults = await sendCourseStatusUpdateEmails({
+          id: updated.id,
+          fullName: updated.fullName,
+          email: updated.email,
+          phone: updated.phone,
+          courseTitle: updated.courseTitle,
+          mode: updated.mode,
+          previousStatus: previous.status,
+          newStatus: updated.status,
+        });
+        statusEmailSent = mailResults.student.sent || mailResults.admin.sent;
+        if (!mailResults.student.sent && mailResults.student.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.student.reason }, "Course status student email not sent");
+        }
+        if (!mailResults.admin.sent && mailResults.admin.reason !== "EMAIL_NOT_CONFIGURED") {
+          request.log.warn({ reason: mailResults.admin.reason }, "Course status admin email not sent");
+        }
+      }
+
+      return reply.status(200).send({ enrollment: updated, statusEmailSent });
     } catch (err) {
       request.log.error(err, "Failed to update enrollment");
       return reply.status(500).send({ error: "Failed to update course query." });
