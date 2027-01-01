@@ -22,6 +22,35 @@ import { getApiUrl } from "@/lib/env";
 import { cn } from "@/lib/utils";
 
 const API_URL = getApiUrl();
+const TOKEN_STORAGE_KEY = "tradify_admin_token";
+
+function getStoredToken(): string | null {
+  try {
+    return window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function setStoredToken(token: string | null): void {
+  try {
+    if (token) {
+      window.sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Storage unavailable
+  }
+}
+
+function authHeaders(extra?: Record<string, string>): HeadersInit {
+  const token = getStoredToken();
+  return {
+    ...(extra ?? {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
 
 type SectionKey = "dashboard" | "projects" | "courses";
 type InquiryStatus = "new" | "contacted" | "qualified" | "closed";
@@ -166,6 +195,7 @@ export function AdminDashboard() {
   const checkSession = useCallback(async () => {
     try {
       const res = await fetch(`${API_URL}/api/admin/auth/me`, {
+        headers: authHeaders(),
         credentials: "include",
         cache: "no-store",
       });
@@ -173,6 +203,7 @@ export function AdminDashboard() {
         const json = (await res.json()) as { admin?: { email: string } };
         setAdminEmail(json.admin?.email ?? "admin");
       } else {
+        setStoredToken(null);
         setAdminEmail(null);
       }
     } catch {
@@ -195,18 +226,20 @@ export function AdminDashboard() {
     const qsStr = qs.toString();
 
     try {
+      const headers = authHeaders();
       const [inqRes, enrRes] = await Promise.all([
         fetch(
           `${API_URL}/api/admin/inquiries${section === "projects" && qsStr ? `?${qsStr}` : ""}`,
-          { credentials: "include", cache: "no-store" }
+          { headers, credentials: "include", cache: "no-store" }
         ),
         fetch(
           `${API_URL}/api/admin/enrollments${section === "courses" && qsStr ? `?${qsStr}` : ""}`,
-          { credentials: "include", cache: "no-store" }
+          { headers, credentials: "include", cache: "no-store" }
         ),
       ]);
 
       if (inqRes.status === 401 || enrRes.status === 401) {
+        setStoredToken(null);
         setAdminEmail(null);
         return;
       }
@@ -277,6 +310,7 @@ export function AdminDashboard() {
       const json = (await res.json().catch(() => ({}))) as {
         error?: string;
         admin?: { email: string };
+        token?: string;
       };
 
       if (!res.ok) {
@@ -284,6 +318,9 @@ export function AdminDashboard() {
         return;
       }
 
+      if (json.token) {
+        setStoredToken(json.token);
+      }
       setAdminEmail(json.admin?.email ?? loginEmail);
       setLoginPassword("");
     } catch {
@@ -297,9 +334,11 @@ export function AdminDashboard() {
     try {
       await fetch(`${API_URL}/api/admin/auth/logout`, {
         method: "POST",
+        headers: authHeaders(),
         credentials: "include",
       });
     } finally {
+      setStoredToken(null);
       setAdminEmail(null);
       setInquiries([]);
       setEnrollments([]);
@@ -317,12 +356,13 @@ export function AdminDashboard() {
 
     const res = await fetch(endpoint, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: authHeaders({ "Content-Type": "application/json" }),
       credentials: "include",
       body: JSON.stringify({ status }),
     });
 
     if (res.status === 401) {
+      setStoredToken(null);
       setAdminEmail(null);
       return;
     }
@@ -345,10 +385,12 @@ export function AdminDashboard() {
 
     const res = await fetch(endpoint, {
       method: "DELETE",
+      headers: authHeaders(),
       credentials: "include",
     });
 
     if (res.status === 401) {
+      setStoredToken(null);
       setAdminEmail(null);
       return;
     }
@@ -383,7 +425,7 @@ export function AdminDashboard() {
 
     const res = await fetch(endpoint, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: authHeaders({ "Content-Type": "application/json" }),
       credentials: "include",
       body: JSON.stringify({ notes: noteDraft }),
     });

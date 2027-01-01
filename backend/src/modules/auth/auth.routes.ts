@@ -46,6 +46,7 @@ export async function authRoutes(app: FastifyInstance) {
       return reply.status(200).send({
         success: true,
         admin: { email: normalizedEmail },
+        token,
       });
     }
   );
