@@ -44,8 +44,8 @@ const CONTACT_NUMBERS = [
 const SOCIAL_ACCOUNTS = [
   {
     name: "Instagram",
-    handle: "@tradifyinternational",
-    href: "https://www.instagram.com/",
+    handle: "@tradifyinternational1",
+    href: "https://www.instagram.com/tradifyinternational1?avpt=NmJzM3gzcXdxZjBq",
     bg: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-white" aria-hidden="true">
