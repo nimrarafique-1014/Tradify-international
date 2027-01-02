@@ -9,9 +9,9 @@ type TeamFilter =
   | "All"
   | "CEO"
   | "Digital Marketing"
+  | "Tech Team"
   | "Branding"
-  | "Trading"
-  | "Tech Team";
+  | "Trading";
 
 interface TeamMember {
   id: string;
@@ -26,18 +26,18 @@ const FILTER_META: Record<TeamFilter, { label: string; color: string }> = {
   All: { label: "All", color: "#1e1a2e" },
   CEO: { label: "CEO", color: "#15803d" },
   "Digital Marketing": { label: "Digital Marketing", color: "#7a198d" },
+  "Tech Team": { label: "Tech Team", color: "#2d235c" },
   Branding: { label: "Branding", color: "#c9157f" },
   Trading: { label: "Trading", color: "#1649b8" },
-  "Tech Team": { label: "Tech Team", color: "#2d235c" },
 };
 
 const FILTERS: TeamFilter[] = [
   "All",
   "CEO",
   "Digital Marketing",
+  "Tech Team",
   "Branding",
   "Trading",
-  "Tech Team",
 ];
 
 const TEAM_MEMBERS: TeamMember[] = [
