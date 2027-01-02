@@ -56,7 +56,7 @@ const SOCIAL_ACCOUNTS = [
   {
     name: "Facebook",
     handle: "Tradify International",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/share/1AEme2oSkF/",
     bg: "#1877F2",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-white" aria-hidden="true">
