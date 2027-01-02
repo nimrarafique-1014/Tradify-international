@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 type TeamFilter =
   | "All"
   | "CEO"
-  | "Tech Team"
-  | "Graphics Designers"
   | "Digital Marketing"
-  | "Trading Team";
+  | "Branding"
+  | "Trading"
+  | "Tech Team";
 
 interface TeamMember {
   id: string;
@@ -25,19 +25,19 @@ interface TeamMember {
 const FILTER_META: Record<TeamFilter, { label: string; color: string }> = {
   All: { label: "All", color: "#1e1a2e" },
   CEO: { label: "CEO", color: "#15803d" },
-  "Tech Team": { label: "Tech Team", color: "#2d235c" },
-  "Graphics Designers": { label: "Graphics Designers", color: "#c9157f" },
   "Digital Marketing": { label: "Digital Marketing", color: "#7a198d" },
-  "Trading Team": { label: "Trading Team", color: "#1649b8" },
+  Branding: { label: "Branding", color: "#c9157f" },
+  Trading: { label: "Trading", color: "#1649b8" },
+  "Tech Team": { label: "Tech Team", color: "#2d235c" },
 };
 
 const FILTERS: TeamFilter[] = [
   "All",
   "CEO",
-  "Tech Team",
-  "Graphics Designers",
   "Digital Marketing",
-  "Trading Team",
+  "Branding",
+  "Trading",
+  "Tech Team",
 ];
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -69,17 +69,17 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "gfx-1",
     name: "Lead Designer",
     role: "Graphic Designer",
-    department: "Graphics Designers",
+    department: "Branding",
     bio: "Creating memorable brand identities, packaging and visual systems for global brands.",
-    color: FILTER_META["Graphics Designers"].color,
+    color: FILTER_META.Branding.color,
   },
   {
     id: "gfx-2",
     name: "Designer Name",
     role: "UI/UX & Brand Artist",
-    department: "Graphics Designers",
+    department: "Branding",
     bio: "Shaping clean layouts, digital creatives and polished brand collateral.",
-    color: FILTER_META["Graphics Designers"].color,
+    color: FILTER_META.Branding.color,
   },
   {
     id: "mkt-1",
@@ -93,17 +93,17 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "trd-1",
     name: "Trading Lead",
     role: "Trading Specialist",
-    department: "Trading Team",
+    department: "Trading",
     bio: "Managing global trade operations, market insights and international coordination.",
-    color: FILTER_META["Trading Team"].color,
+    color: FILTER_META.Trading.color,
   },
   {
     id: "trd-2",
     name: "Analyst Name",
     role: "Market Analyst",
-    department: "Trading Team",
+    department: "Trading",
     bio: "Supporting strategic trade decisions with research, reporting and execution discipline.",
-    color: FILTER_META["Trading Team"].color,
+    color: FILTER_META.Trading.color,
   },
 ];
 
