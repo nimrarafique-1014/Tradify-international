@@ -104,6 +104,93 @@ function CourseDetailCard({
   );
 }
 
+function MobileCourseCard({
+  course,
+  isV2,
+  onEnroll,
+}: {
+  course: CourseDetail;
+  isV2: boolean;
+  onEnroll: (title: string) => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <article
+      id={`${course.slug}-mobile`}
+      className="rounded-2xl border border-black/[0.08] bg-white p-3.5 shadow-[0_10px_26px_rgba(17,17,20,0.05)]"
+    >
+      {/* Compact 3:2 image — zero cropping, sized so the entire card fits in 1 mobile screen */}
+      <div className="mx-auto max-w-[260px]">
+        <div className={cn(isV2 && "v2-card-ring")}>
+          <div
+            className={cn(
+              "relative aspect-[3/2] w-full overflow-hidden bg-[#140e28]",
+              !isV2 && "rounded-xl border border-black/[0.06]"
+            )}
+          >
+            <Image
+              src={course.imageUrl}
+              alt={`${course.title} — Tradify International Course`}
+              fill
+              sizes="260px"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[9.5px] font-medium tracking-[0.03em] text-[#5e596a] uppercase">
+          <span>{course.duration}</span>
+          <span className="text-black/20">/</span>
+          <span>{course.level}</span>
+          <span className="text-black/20">/</span>
+          <span>{course.mode}</span>
+        </div>
+
+        <h2 className="mt-1 text-[17.5px] leading-tight font-bold tracking-[-0.025em] text-[#111114]">
+          {course.title}
+        </h2>
+
+        <p
+          className={cn(
+            "mt-1 text-[11.5px] leading-[1.48] text-[#5e596a]",
+            !expanded && "line-clamp-3"
+          )}
+        >
+          {course.fullDesc}
+        </p>
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="mt-0.5 cursor-pointer text-[11px] font-semibold text-[#5b1fa0] hover:underline"
+        >
+          {expanded ? "Show less" : "Read more"}
+        </button>
+
+        <ul className="mt-2.5 grid grid-cols-2 gap-x-2.5 gap-y-1.5 text-[10.5px] leading-snug text-[#353140]">
+          {course.modules.map((mod) => (
+            <li key={mod} className="flex items-start gap-1.5">
+              <MinimalDash className="mt-[3px] h-2.5 w-2.5 shrink-0 text-[#5b1fa0]" />
+              <span className="line-clamp-2">{mod}</span>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          onClick={() => onEnroll(course.title)}
+          className="group mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#111114] px-4 py-2.5 text-[12px] font-semibold text-white transition hover:bg-[#3f1a96]"
+        >
+          <span>Enroll in {course.title}</span>
+          <MinimalArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+        </button>
+      </div>
+    </article>
+  );
+}
+
 export function CoursesCatalog({ variant = "v1" }: { variant?: "v1" | "v2" }) {
   const isV2 = variant === "v2";
   const total = COURSES_DATA.length;
@@ -157,39 +244,12 @@ export function CoursesCatalog({ variant = "v1" }: { variant?: "v1" | "v2" }) {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        {/* Mobile Slider (< md): One course at a time with Prev / Next controls (no endless scrolling!) */}
-        <div className="mx-auto max-w-[520px] md:hidden">
-          <div className="mb-3.5 flex items-center justify-between gap-3">
-            <p className="text-[12px] font-bold tracking-[0.06em] text-[#5e596a] uppercase">
-              Course{" "}
-              <span className="text-[#111114]">
-                {activeIdx + 1} / {total}
-              </span>
-            </p>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous course"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#5b1fa0]/25 bg-white text-[#140e28] shadow-xs transition active:scale-95 hover:bg-[#140e28] hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next course"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#5b1fa0]/25 bg-white text-[#140e28] shadow-xs transition active:scale-95 hover:bg-[#140e28] hover:text-white"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
+      <section className="bg-white px-4 py-6 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        {/* Mobile Slider (< md): Compact single card fits in 1 viewport, ONE bottom Prev/Next bar, zero counter */}
+        <div className="mx-auto max-w-[440px] md:hidden">
           {activeCourse && (
             <div key={activeCourse.id} className="transition-opacity duration-300">
-              <CourseDetailCard
+              <MobileCourseCard
                 course={activeCourse}
                 isV2={isV2}
                 onEnroll={handleEnrollClick}
@@ -197,12 +257,13 @@ export function CoursesCatalog({ variant = "v1" }: { variant?: "v1" | "v2" }) {
             </div>
           )}
 
-          {/* Bottom Slider Controls: Prev / Dots / Next */}
-          <div className="mt-4 flex items-center justify-between gap-2">
+          {/* Single Clean Bottom Slider Controls: Prev / Dots / Next */}
+          <div className="mt-3.5 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={handlePrev}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/12 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#111114] transition active:scale-95 hover:border-[#5b1fa0]/40"
+              aria-label="Previous course"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/12 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#111114] shadow-xs transition active:scale-95 hover:border-[#5b1fa0]/40"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Prev</span>
@@ -226,7 +287,8 @@ export function CoursesCatalog({ variant = "v1" }: { variant?: "v1" | "v2" }) {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/12 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#111114] transition active:scale-95 hover:border-[#5b1fa0]/40"
+              aria-label="Next course"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black/12 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#111114] shadow-xs transition active:scale-95 hover:border-[#5b1fa0]/40"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
