@@ -39,7 +39,13 @@ export const SITE_CONFIG = {
     "Tradify International is a global digital agency and career institute based in Faisalabad, Pakistan — engineering high-converting brand systems, web platforms, e-commerce growth, and industry-ready digital training.",
   url: getSiteUrl(),
   location: "Faisalabad, Pakistan · Serving Worldwide",
-  email: "hello@tradifyinternational.com",
+  address:
+    "2nd Floor, Waheed Center, College Road, Kohinoor Rd, Kohinoor City, Kohinoor Town, Faisalabad, 38000",
+  streetAddress:
+    "2nd Floor, Waheed Center, College Road, Kohinoor Rd, Kohinoor City, Kohinoor Town",
+  postalCode: "38000",
+  officeHours: "Monday to Saturday, 10 AM to 7 PM",
+  email: "tradifyinternational2@gmail.com",
   whatsappDisplay: "+92 321 8883447",
 };
 

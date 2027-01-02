@@ -241,7 +241,7 @@ export function ContactHub() {
               })}
             </div>
 
-            {/* 3-Column Strip (Email | Headquarters | Working Hours) */}
+            {/* 3-Column Strip (Email | Office Address | Working Hours) */}
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <div className="ct-anim flex items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-white p-5 shadow-[0_10px_28px_rgba(24,16,48,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1649b8]/30">
                 <div className="flex min-w-0 items-center gap-3.5">
@@ -254,7 +254,7 @@ export function ContactHub() {
                     </p>
                     <a
                       href={`mailto:${SITE_CONFIG.email}`}
-                      className="block truncate text-[14.5px] font-bold text-[#111114] transition hover:text-[#1649b8]"
+                      className="block break-all text-[13.5px] leading-snug font-bold text-[#111114] transition hover:text-[#1649b8]"
                     >
                       {SITE_CONFIG.email}
                     </a>
@@ -274,17 +274,24 @@ export function ContactHub() {
                 </button>
               </div>
 
-              <div className="ct-anim flex items-center gap-3.5 rounded-2xl border border-black/[0.08] bg-white p-5 shadow-[0_10px_28px_rgba(24,16,48,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1649b8]/30">
+              <div className="ct-anim flex items-start gap-3.5 rounded-2xl border border-black/[0.08] bg-white p-5 shadow-[0_10px_28px_rgba(24,16,48,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1649b8]/30">
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-black/[0.08] bg-[#eef2ff] text-[#1649b8]">
                   <MapPin className="h-5 w-5" strokeWidth={2} />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10.5px] font-bold tracking-[0.14em] text-[#6d677a] uppercase">
-                    Headquarters
+                    Office Location
                   </p>
-                  <p className="text-[14.5px] font-bold text-[#111114]">
-                    Faisalabad, Pakistan &middot; Worldwide
-                  </p>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      SITE_CONFIG.address
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-[13px] leading-snug font-bold text-[#111114] transition hover:text-[#1649b8]"
+                  >
+                    {SITE_CONFIG.address}
+                  </a>
                 </div>
               </div>
 
@@ -294,10 +301,10 @@ export function ContactHub() {
                 </span>
                 <div>
                   <p className="text-[10.5px] font-bold tracking-[0.14em] text-[#6d677a] uppercase">
-                    Working Hours
+                    Office Timings
                   </p>
-                  <p className="text-[14.5px] font-bold text-[#111114]">
-                    Mon &ndash; Sat &middot; 10 AM &ndash; 8 PM PKT
+                  <p className="mt-0.5 text-[14px] leading-snug font-bold text-[#111114]">
+                    {SITE_CONFIG.officeHours}
                   </p>
                 </div>
               </div>

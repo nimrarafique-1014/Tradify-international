@@ -96,9 +96,12 @@ const jsonLd = {
       description: SITE_CONFIG.description,
       address: {
         "@type": "PostalAddress",
+        streetAddress: SITE_CONFIG.streetAddress,
         addressLocality: "Faisalabad",
+        postalCode: SITE_CONFIG.postalCode,
         addressCountry: "PK",
       },
+      openingHours: "Mo-Sa 10:00-19:00",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
@@ -111,7 +114,9 @@ const jsonLd = {
       url: `${SITE_CONFIG.url}/courses`,
       address: {
         "@type": "PostalAddress",
+        streetAddress: SITE_CONFIG.streetAddress,
         addressLocality: "Faisalabad",
+        postalCode: SITE_CONFIG.postalCode,
         addressCountry: "PK",
       },
     },
