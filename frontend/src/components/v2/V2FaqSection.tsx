@@ -44,7 +44,7 @@ function FaqSpeechIllustration() {
       viewBox="0 0 260 160"
       fill="none"
       aria-hidden="true"
-      className="mt-7 h-auto w-[195px] sm:w-[220px]"
+      className="mt-6 mx-auto h-auto w-[178px] sm:w-[205px] lg:mx-0 lg:mt-7 lg:w-[220px]"
     >
       <defs>
         <linearGradient id="faqBrandBubble" x1="20" y1="16" x2="155" y2="140" gradientUnits="userSpaceOnUse">
@@ -121,16 +121,17 @@ export function V2FaqSection() {
         className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#6d28d9]/22 blur-[110px]"
       />
 
-      <div className="relative z-10 mx-auto grid max-w-[1220px] items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-12">
-          <p className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.22em] text-[#f472b6] uppercase">
+      <div className="relative z-10 mx-auto grid max-w-[1220px] items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="text-center lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-12 lg:text-left">
+          <p className="inline-flex items-center justify-center gap-2.5 text-[11px] font-bold tracking-[0.22em] text-[#f472b6] uppercase lg:justify-start">
             <span className="h-[2px] w-5 rounded-full bg-[#f472b6]" />
             FAQ
+            <span className="h-[2px] w-5 rounded-full bg-[#f472b6] lg:hidden" />
           </p>
 
           <h2
             id="v2-faq-heading"
-            className="mt-4 text-[clamp(2.2rem,4.6vw,3.45rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-white"
+            className="mt-3.5 text-[clamp(2rem,8vw,3.45rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-white lg:mt-4"
           >
             Quick Answers
             <span className="tradify-word-gradient block pb-[0.08em]">
@@ -138,22 +139,24 @@ export function V2FaqSection() {
             </span>
           </h2>
 
-          <p className="mt-4 max-w-[380px] text-[14.5px] leading-[1.7] text-white/65">
+          <p className="mx-auto mt-3.5 max-w-[380px] text-[14px] leading-[1.68] text-white/65 sm:text-[14.5px] lg:mx-0 lg:mt-4 lg:leading-[1.7]">
             Find clear and simple answers to the most common questions about our
             services, process and training courses.
           </p>
 
           <FaqSpeechIllustration />
 
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#22c55e] px-6 py-3 text-[14px] font-bold text-[#08130c] transition hover:bg-[#1fb356]"
-          >
-            <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
-            <span>Ask a question</span>
-          </a>
+          <div className="mt-5 flex justify-center lg:mt-6 lg:justify-start">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#22c55e] px-6 py-3 text-[14px] font-bold text-[#08130c] transition hover:bg-[#1fb356]"
+            >
+              <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
+              <span>Ask a question</span>
+            </a>
+          </div>
         </div>
 
         {/* Right Clean Glass-Bordered Rows on Executive Dark Slate */}

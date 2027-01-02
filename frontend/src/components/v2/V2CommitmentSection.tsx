@@ -36,7 +36,7 @@ export function V2CommitmentSection() {
     <section
       id="commitment"
       aria-labelledby="v2-commitment-heading"
-      className="v2-dark-band relative z-10 overflow-hidden bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
+      className="v2-dark-band relative z-10 overflow-hidden bg-gradient-to-br from-[#140e28] via-[#1c1438] to-[#27164d] px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8"
     >
       {/* Subtle quiet radial glow matching Testimonials & Footer */}
       <div
@@ -52,36 +52,40 @@ export function V2CommitmentSection() {
         <div className="mx-auto max-w-[660px] text-center">
           <h2
             id="v2-commitment-heading"
-            className="text-[clamp(1.95rem,3.8vw,2.9rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white"
+            className="text-[clamp(1.72rem,6.6vw,2.9rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-white"
           >
             Our Commitment to{" "}
-            <span className="tradify-word-gradient">Excellence</span>
+            <span className="tradify-word-gradient block sm:inline">Excellence</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[520px] text-[14px] leading-[1.65] text-white/65 sm:text-[15.5px]">
+          <p className="mx-auto mt-2.5 max-w-[500px] text-[13.5px] leading-[1.6] text-white/65 sm:mt-3 sm:text-[15.5px]">
             A quick look at the impact, growth and the trust we&apos;ve built with
             our clients and partners.
           </p>
         </div>
 
-        {/* Open 4-Column Hairline-Divided Stats — NO Cards, NO Badge Button */}
-        <div className="mt-10 grid grid-cols-2 gap-y-8 sm:mt-11 lg:grid-cols-4 lg:gap-y-0 lg:divide-x lg:divide-white/14">
-          {STATS.map((stat) => {
+        {/* Hairline-Divided Stats — Balanced 2×2 crosshair on mobile, 4-col strip on desktop */}
+        <div className="mt-8 grid grid-cols-2 border-y border-white/10 sm:mt-11 lg:grid-cols-4 lg:border-y-0 lg:divide-x lg:divide-white/14">
+          {STATS.map((stat, idx) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="flex flex-col items-center px-3 text-center sm:px-6 lg:px-8"
+                className={[
+                  "flex flex-col items-center justify-start px-3 py-6 text-center sm:px-6 sm:py-7 lg:border-0 lg:px-8 lg:py-2",
+                  idx % 2 === 0 ? "border-r border-white/10 lg:border-r-0" : "",
+                  idx < 2 ? "border-b border-white/10 lg:border-b-0" : "",
+                ].join(" ")}
               >
                 <span
-                  className={`inline-flex h-13 w-13 items-center justify-center rounded-2xl border ${stat.accent}`}
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border sm:h-13 sm:w-13 ${stat.accent}`}
                 >
-                  <Icon className="h-6 w-6" strokeWidth={2.1} />
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.1} />
                 </span>
-                <p className="mt-4 text-[clamp(2.35rem,4.4vw,3.35rem)] leading-none font-extrabold tracking-[-0.04em] text-white">
+                <p className="mt-3.5 text-[clamp(1.85rem,7.5vw,3.35rem)] leading-none font-extrabold tracking-[-0.04em] text-white sm:mt-4">
                   {stat.number}
                   <span className="tradify-word-gradient">{stat.suffix}</span>
                 </p>
-                <h3 className="mt-2.5 text-[14px] font-bold tracking-[-0.015em] text-white/82 sm:text-[15px]">
+                <h3 className="mt-2 max-w-[140px] text-[12.5px] leading-snug font-bold tracking-[-0.015em] text-white/82 sm:mt-2.5 sm:max-w-none sm:text-[15px]">
                   {stat.label}
                 </h3>
               </div>
