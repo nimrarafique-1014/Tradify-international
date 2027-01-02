@@ -101,7 +101,7 @@ const jsonLd = {
         postalCode: SITE_CONFIG.postalCode,
         addressCountry: "PK",
       },
-      openingHours: "Mo-Sa 10:00-19:00",
+      openingHours: "Mo-Sa 10:00-18:00",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",

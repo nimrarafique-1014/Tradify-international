@@ -44,7 +44,7 @@ export const SITE_CONFIG = {
   streetAddress:
     "2nd Floor, Waheed Center, College Road, Kohinoor Rd, Kohinoor City, Kohinoor Town",
   postalCode: "38000",
-  officeHours: "Monday to Saturday, 10 AM to 7 PM",
+  officeHours: "Monday to Saturday, 10 AM to 6 PM",
   email: "tradifyinternational2@gmail.com",
   whatsappDisplay: "+92 321 8883447",
 };
